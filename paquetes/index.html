@@ -1,0 +1,282 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Milagros Sanabria · Paquetes para tu búsqueda o tu negocio</title>
+<meta name="description" content="CV, LinkedIn y vacantes para quien busca trabajo. Catálogo, tienda y control de ventas para emprendedores.">
+<meta property="og:title" content="Milagros Sanabria · ¿En qué te doy una mano?">
+<meta property="og:description" content="Paquetes con precio para tu búsqueda laboral o tu negocio.">
+<meta property="og:image" content="https://mila-ops-ia.github.io/paquetes/img/mila.jpg">
+<meta property="og:url" content="https://mila-ops-ia.github.io/paquetes/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--crema:#f5f3ef;--crema2:#e6e1d7;--tinta:#1c1c27;--gris:#5c5c6e;--violeta:#6b63d0;--osc:#4f47b3;--suave:#e3e0fb;--verde:#137a4b;--display:"Bricolage Grotesque",Inter,system-ui,sans-serif}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--crema);color:var(--tinta);font:16px/1.5 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+.c{width:min(1080px,100% - 32px);margin-inline:auto}
+h1,h2,h3,p{margin:0}
+h1,h2,h3{font-family:var(--display);font-weight:800;letter-spacing:-.025em;line-height:1.08;text-wrap:balance}
+h1{font-size:clamp(2.1rem,5.6vw,3.6rem);line-height:1.26}
+h2{font-size:clamp(1.5rem,3.4vw,2.1rem)}
+mark{background:var(--suave);color:var(--osc);border-radius:.18em;padding:0 .16em}
+.gris{color:var(--gris)}
+:focus-visible{outline:3px solid var(--violeta);outline-offset:3px}
+header{border-bottom:1px solid var(--crema2)}
+header .c{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:66px}
+.marca{font:800 1.15rem var(--display);letter-spacing:-.02em;text-decoration:none;color:inherit}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:10px 20px;border-radius:999px;font:600 1rem Inter,system-ui,sans-serif;text-decoration:none;border:0;cursor:pointer}
+.wa{background:var(--verde);color:#fff}.wa:hover{background:#0e6039}
+.wa svg{width:20px;height:20px;flex:none}
+.linea{background:#fff;color:var(--tinta);border:1.5px solid var(--crema2)}.linea:hover{border-color:var(--violeta)}
+.inicio{padding:44px 0 28px}
+.inicio p{margin-top:12px;font-size:1.1rem;max-width:36em}
+.puertas{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:28px}
+.puerta{position:relative;overflow:hidden;display:block;text-align:left;border:3px solid transparent;border-radius:26px;padding:26px 42% 26px 26px;min-height:200px;cursor:pointer;font:inherit;color:#fff}
+.puerta.t{background:var(--osc)}.puerta.n{background:var(--tinta)}
+.puerta b{display:block;font:800 clamp(1.35rem,2.8vw,1.95rem)/1.08 var(--display);letter-spacing:-.025em}
+.puerta span{display:block;margin-top:8px;color:#e9e7fa}
+.puerta img{position:absolute;right:20px;top:50%;transform:translateY(-50%);width:34%;max-width:160px;aspect-ratio:1;object-fit:cover;border-radius:50%}
+.puerta[aria-expanded=true]{border-color:#a29bf2}
+.panel{padding:20px 0 8px;scroll-margin-top:12px}
+.rubros{display:flex;align-items:flex-start;gap:8px;overflow-x:auto;padding:18px 3px 12px;scrollbar-width:none}
+.rubros::-webkit-scrollbar{display:none}
+.rubro{flex:0 0 104px;background:none;border:0;padding:0;font:600 .88rem/1.25 Inter,system-ui,sans-serif;color:var(--tinta);cursor:pointer}
+.rubro i{display:grid;place-items:center;width:74px;height:74px;margin:0 auto 8px;border-radius:20px;background:#fff;border:2px solid var(--crema2);font-style:normal;font-size:2rem}
+.rubro[aria-pressed=true] i{border-color:var(--violeta);background:var(--suave)}
+.rubro[aria-pressed=true]{color:var(--osc)}
+.muestra{background:#fff;border-radius:22px;padding:6px 22px;border:1px solid var(--crema2)}
+.aviso{display:grid;grid-template-columns:52px 1fr auto;gap:14px;align-items:center;padding:15px 0;border-top:1px solid var(--crema2)}
+.aviso:first-child{border-top:0}
+.nota{font:800 1.45rem var(--display);color:var(--violeta)}
+.aviso b{display:block}.aviso small{color:var(--gris);font-size:.92rem}
+.prio{font-size:.86rem;font-weight:600;background:var(--suave);color:var(--osc);border-radius:99px;padding:4px 12px}
+.pie-m{font-size:.92rem;margin-top:10px}
+.demo{display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between;padding:18px 0}
+.demo div{flex:1 1 300px}.demo h3{font-size:1.3rem}.demo p{margin-top:6px}
+.bloque{margin-top:48px}
+.packs{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:20px}
+.pack{display:flex;flex-direction:column;background:#fff;border:2px solid var(--crema2);border-radius:24px;padding:24px 22px}
+.pack.top{border-color:var(--violeta)}
+.pack h3{font-size:1.4rem}
+.pack .para{margin-top:6px;min-height:3em}
+.precio{font:800 2.1rem/1 var(--display);letter-spacing:-.03em;margin-top:16px}
+.precio small{font:500 .95rem Inter,system-ui,sans-serif;letter-spacing:0;color:var(--gris)}
+.despues{font-size:.92rem;margin-top:6px}
+.pack ul{list-style:none;padding:0;margin:18px 0 22px;flex:1}
+.pack li{padding:8px 0 8px 26px;position:relative;border-top:1px solid var(--crema2);font-size:.96rem}
+.pack li:before{content:"✓";position:absolute;left:2px;color:var(--violeta);font-weight:700}
+.cambio{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:20px}
+.cambio div{border-radius:22px;padding:22px;background:#fff;border:1px solid var(--crema2)}
+.cambio div+div{background:var(--suave);border-color:transparent}
+.cambio p{margin-top:8px;font-size:1.05rem}
+details{border-top:1px solid var(--crema2)}details:last-child{border-bottom:1px solid var(--crema2)}
+summary{cursor:pointer;padding:16px 0;font-weight:600;font-size:1.05rem;list-style:none;display:flex;justify-content:space-between;gap:14px}
+summary::-webkit-details-marker{display:none}summary:after{content:"+";color:var(--violeta);font-size:1.4rem;line-height:1}details[open] summary:after{content:"–"}
+details p{padding:0 0 18px;color:var(--gris);max-width:44em}
+.faq{margin-top:14px}
+.yo{display:grid;grid-template-columns:130px 1fr;gap:26px;align-items:center;margin:56px 0;padding:28px;background:#fff;border-radius:26px;border:1px solid var(--crema2)}
+.yo img{width:130px;height:130px;object-fit:cover;border-radius:50%}
+.yo p{margin:8px 0 16px;max-width:42em}
+footer{padding:0 0 36px;color:var(--gris);font-size:.92rem}
+@media(max-width:820px){.packs{grid-template-columns:1fr}.pack .para{min-height:0}}
+@media(max-width:640px){
+ .inicio{padding-top:28px}.puertas,.cambio{grid-template-columns:1fr}.puertas{gap:12px}
+ .puerta{min-height:0;padding:22px 38% 22px 20px}.puerta img{width:27%}
+ .muestra{padding:4px 16px}.aviso{grid-template-columns:42px 1fr}.prio{grid-column:2;justify-self:start;margin-top:-6px}
+ .yo{grid-template-columns:1fr}.pack .btn,.demo .btn{width:100%}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+.pack .acc{display:grid;gap:8px}
+.bnz{display:grid;grid-template-columns:1fr auto;gap:28px;align-items:center;background:var(--tinta);color:#fff;border-radius:28px;padding:36px;margin-top:20px;overflow:hidden}
+.bnz p{margin:12px 0 20px;color:#d5d3e6;max-width:30em}
+.tels{display:flex;gap:16px}
+.tel{width:210px;border-radius:24px;border:5px solid #3a3a4c;height:auto}
+dialog{border:0;border-radius:26px;padding:0;width:min(720px,100% - 24px);max-height:88dvh;background:var(--crema);color:var(--tinta)}
+dialog::backdrop{background:rgba(28,28,39,.6)}
+.dcab{position:sticky;top:0;z-index:1;background:var(--crema);display:flex;justify-content:space-between;align-items:center;gap:12px;padding:16px 22px;border-bottom:1px solid var(--crema2)}
+.dcab h2{font-size:1.4rem}
+.x{width:44px;height:44px;border-radius:50%;border:0;background:#fff;font-size:1.3rem;cursor:pointer;flex:none}
+.dcu{padding:20px 22px 26px;display:grid;gap:14px}.dcu>*{min-width:0}
+.dcu h3{font-size:1.12rem;margin-top:8px}
+.hoja{background:#fff;border:1px solid var(--crema2);border-radius:14px;padding:24px;font-size:.95rem}
+.hoja h4{margin:16px 0 4px;color:var(--osc);font-size:.95rem}.hoja ul{margin:4px 0;padding-left:20px}
+.nom{font:800 1.5rem var(--display)}
+.li{padding:0;overflow:hidden}.li .por{height:84px;background:var(--violeta)}.li .cu{padding:0 22px 22px}
+.li .av{width:84px;height:84px;margin-top:-42px;border-radius:50%;border:4px solid #fff;background:var(--suave);display:grid;place-items:center;font:800 1.5rem var(--display);color:var(--osc)}
+.tabla{overflow-x:auto;background:#fff;border:1px solid var(--crema2);border-radius:14px}
+table{border-collapse:collapse;width:100%;min-width:560px;font-size:.92rem}th,td{text-align:left;padding:11px 14px;border-top:1px solid var(--crema2)}thead th{border:0;background:var(--suave)}
+.dfotos{display:flex;gap:16px;justify-content:center;flex-wrap:wrap}.dfotos .tel{width:240px}
+.chat{display:grid;gap:8px;background:#fff;border-radius:18px;padding:18px;border:1px solid var(--crema2)}
+.chat p{padding:9px 14px;border-radius:16px;max-width:85%;background:var(--crema);justify-self:start}.chat .cl{background:var(--suave);justify-self:end}
+@media(max-width:820px){.bnz{grid-template-columns:1fr;padding:26px 20px}.tels{justify-content:center}.tel{width:calc(50% - 8px);max-width:210px}}
+.promo{background:var(--osc);color:#fff;text-align:center;padding:10px 16px;font-weight:600}
+.precio s{display:block;font:500 1.05rem Inter,system-ui,sans-serif;letter-spacing:0;color:var(--gris);margin-bottom:6px}
+.off{display:inline-block;font:700 .86rem Inter,system-ui,sans-serif;letter-spacing:0;background:var(--suave);color:var(--osc);border-radius:99px;padding:5px 10px;margin-left:8px;vertical-align:middle}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="w" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M3.5 20.5l1.3-4.3a8.5 8.5 0 1 1 3.2 3.1z"/><path fill="currentColor" d="M9 7.6c.4-.3.9-.2 1.1.3l.6 1.4c.1.3 0 .6-.2.8l-.5.6c.7 1.3 1.7 2.3 3 2.9l.7-.7c.2-.2.5-.3.8-.2l1.4.7c.4.2.5.7.3 1.1-.5 1-1.5 1.5-2.6 1.2-2.9-.8-5-2.9-5.7-5.7-.2-.9.3-1.900 1.100-2.400z"/></symbol></svg>
+
+<div class="promo" id="promo" hidden></div>
+<header><div class="c"><a class="marca" href="#">Milagros Sanabria</a><a class="btn linea" data-wa="Hola Milagros, vi tu página y te quería consultar algo.">Escribime</a></div></header>
+
+<main class="c">
+<section class="inicio">
+  <h1>¿En qué te doy <mark>una mano?</mark></h1>
+  <p class="gris">Elegí tu caso y mirá los paquetes con su precio.</p>
+  <div class="puertas">
+    <button class="puerta t" data-ir="trabajo" aria-expanded="false" aria-controls="trabajo"><b>Busco trabajo</b><span>CV, LinkedIn y avisos elegidos para vos</span><img src="img/pensando.png" alt=""></button>
+    <button class="puerta n" data-ir="negocio" aria-expanded="false" aria-controls="negocio"><b>Tengo un negocio</b><span>Catálogo, tienda y control de ventas</span><img src="img/feliz.png" alt=""></button>
+  </div>
+</section>
+
+<section class="panel" id="trabajo" hidden>
+  <h2>Así se ve tu hoja de avisos</h2>
+  <div class="rubros" data-grupo="trabajo" role="group" aria-label="Elegí un rubro"></div>
+  <div class="muestra" id="avisos" aria-live="polite"></div>
+  <p class="gris pie-m">Son ejemplos, no avisos abiertos. En tu hoja, cada uno trae el link, lo que cumplís y lo que te falta.</p>
+
+  <div class="bloque"><h2>Paquetes para tu búsqueda</h2>
+  <div class="packs">
+    <article class="pack top"><h3>📝 Perfil listo</h3><p class="gris para">Para arrancar con todo en orden.</p><p class="precio">$45.000 <small>única vez</small></p>
+      <ul><li>1 CV nuevo, con tus logros</li><li>Textos para tu LinkedIn, con foto y portada</li><li>Informe de tu perfil</li><li>Hoja con 40 avisos, de hasta 2 rubros</li><li>2 rondas de cambios</li></ul>
+      <div class="acc"><button class="btn linea" type="button" data-modelo="perfil">Ver modelo</button><a class="btn wa" data-wa="Hola Milagros, me interesa el paquete Perfil listo ($45.000)."><svg aria-hidden="true"><use href="#w"/></svg>Lo quiero</a></div></article>
+    <article class="pack"><h3>📋 Hoja al día</h3><p class="gris para">Yo busco los avisos y vos te postulás.</p><p class="precio">$35.000 <small>por mes</small></p>
+      <ul><li>80 avisos nuevos por mes, de hasta 2 rubros</li><li>Actualizada todos los lunes</li><li>1 guía de entrevista por mes</li><li>Se paga mes a mes</li></ul>
+      <div class="acc"><button class="btn linea" type="button" data-modelo="hoja">Ver modelo</button><a class="btn wa" data-wa="Hola Milagros, me interesa el paquete Hoja al día ($35.000 por mes)."><svg aria-hidden="true"><use href="#w"/></svg>Lo quiero</a></div></article>
+    <article class="pack"><h3>🚀 Hoja + te postulo</h3><p class="gris para">Para cuando no te da el tiempo.</p><p class="precio">$65.000 <small>por mes</small></p>
+      <ul><li>Todo lo de Hoja al día</li><li>Hasta 20 postulaciones por mes, hechas por mí</li><li>Por mail y en las webs de las empresas</li><li>Cada una queda anotada en tu hoja</li></ul>
+      <div class="acc"><button class="btn linea" type="button" data-modelo="postulo">Ver modelo</button><a class="btn wa" data-wa="Hola Milagros, me interesa el paquete Hoja + te postulo ($65.000 por mes). ¿Tenés lugar?"><svg aria-hidden="true"><use href="#w"/></svg>Consultar lugar</a></div></article>
+  </div></div>
+
+  <div class="bloque"><h2>De tareas a logros</h2>
+  <div class="cambio"><div><b class="gris">Antes</b><p>«Atención al cliente y manejo de reclamos.»</p></div><div><b>Después</b><p>«Atendí unas 40 consultas por día y ordené los reclamos en una planilla, para que ninguno quedara sin respuesta.»</p></div></div>
+  <p class="gris pie-m">Es un ejemplo. En tu CV van solo tus datos reales.</p></div>
+
+  <div class="bloque"><h2>Preguntas</h2><div class="faq">
+    <details><summary>¿Me asegurás que consigo trabajo?</summary><p>No, eso depende de cada empresa. Lo que hago es que tu perfil se entienda y que te postules donde encajás.</p></details>
+    <details><summary>¿Me postulás por LinkedIn?</summary><p>No entro a tu cuenta: LinkedIn no lo permite y te la puede restringir. Esos avisos te los dejo listos para que te postules vos.</p></details>
+    <details><summary>¿Y si tengo más de una entrevista en el mes?</summary><p>¡Buenísimo! Cada guía extra sale $8.000.</p></details>
+    <details><summary>¿Qué es una ronda de cambios?</summary><p>Me mandás todos los cambios juntos en un mensaje y los hago. El paquete Perfil listo incluye dos.</p></details>
+    <details><summary>¿Qué necesitás para empezar?</summary><p>Tu CV, aunque esté viejo, el link de tu LinkedIn si tenés, y qué trabajo estás buscando.</p></details>
+  </div></div>
+</section>
+
+<section class="panel" id="negocio" hidden>
+  <h2>¿Qué querés ordenar?</h2>
+  <div class="rubros" data-grupo="negocio" role="group" aria-label="Elegí qué querés ordenar"></div>
+  <div class="muestra" id="demo" aria-live="polite"></div>
+
+  <div class="bnz"><div><h2>Un modelo real: BnzStore</h2><p>Es mi propia tienda. Tiene catálogo, buscador, carrito y los pedidos llegan por WhatsApp. Entrá y tocá todo: en la demo no se compra nada.</p><a class="btn linea" href="https://mila-ops-ia.github.io/servicios/demo-tienda-ar/" target="_blank" rel="noopener">Probar BnzStore ↗</a></div>
+  <div class="tels"><img class="tel" src="img/tienda.jpg" width="500" height="900" alt="Portada de BnzStore en el celular"><img class="tel" src="img/catalogo.jpg" width="500" height="900" alt="Catálogo de BnzStore con precios y stock"></div></div>
+
+  <div class="bloque"><h2>Paquetes para tu negocio</h2>
+  <div class="packs">
+    <article class="pack"><h3>🚀 Despegue</h3><p class="gris para">Dejá de mandar fotos y precios uno por uno.</p><p class="precio">$130.000</p>
+      <ul><li>Catálogo online con <b>hasta 30 productos</b></li><li>Los pedidos llegan a tu WhatsApp</li><li>2 rondas de cambios</li></ul>
+      <div class="acc"><button class="btn linea" type="button" data-modelo="despegue">Ver modelo</button><a class="btn wa" data-wa="Hola Milagros, me interesa el paquete Despegue ($130.000) para mi negocio."><svg aria-hidden="true"><use href="#w"/></svg>Lo quiero</a></div></article>
+    <article class="pack top"><h3>⭐ Estrella</h3><p class="gris para">No pierdas ventas por no contestar a tiempo.</p><p class="precio">$260.000</p>
+      <ul><li>Tienda online con <b>hasta 80 productos</b></li><li>Asistente con hasta 15 respuestas armadas</li><li>Aviso de cada pedido</li><li>2 rondas de cambios</li></ul>
+      <div class="acc"><button class="btn linea" type="button" data-modelo="estrella">Ver modelo</button><a class="btn wa" data-wa="Hola Milagros, me interesa el paquete Estrella ($260.000) para mi negocio."><svg aria-hidden="true"><use href="#w"/></svg>Lo quiero</a></div></article>
+    <article class="pack"><h3>🏆 Ganador</h3><p class="gris para">Sabé cuánto vendés, qué te queda y quién te debe.</p><p class="precio">$380.000</p>
+      <ul><li>Todo lo de Estrella, con <b>hasta 150 productos</b></li><li>Control de ventas, stock y cobranzas</li><li>Hasta 3 reportes</li><li>2 rondas de cambios</li></ul>
+      <div class="acc"><button class="btn linea" type="button" data-modelo="ganador">Ver modelo</button><a class="btn wa" data-wa="Hola Milagros, me interesa el paquete Ganador ($380.000) para mi negocio."><svg aria-hidden="true"><use href="#w"/></svg>Lo quiero</a></div></article>
+  </div></div>
+
+  <div class="bloque"><h2>Preguntas</h2><div class="faq">
+    <details><summary>¿Pago algo todos los meses?</summary><p>No. Es un pago único, sin mensualidad ni comisión por venta, con el hosting incluido. Si después querés cambios y ayuda, el acompañamiento sale $33.000 por mes y es opcional.</p></details>
+    <details><summary>¿Y si tengo más productos?</summary><p>Se puede. Me decís cuántos son y te paso el precio de la carga extra antes de empezar. Un producto con varios talles o colores cuenta como uno.</p></details>
+    <details><summary>¿Qué te tengo que mandar?</summary><p>Una foto, el nombre y el precio de cada producto, más tu logo. Las fotos las sacás vos.</p></details>
+    <details><summary>¿Tengo que saber de computación?</summary><p>No. Te la dejo andando y te muestro cómo usarla.</p></details>
+    <details><summary>¿Qué es una ronda de cambios?</summary><p>Me mandás todos los cambios juntos en un mensaje y los hago. Cada paquete incluye dos. Lo que venga después se cotiza aparte o entra en el acompañamiento.</p></details>
+  </div></div>
+</section>
+
+<section class="yo"><img src="img/mila.jpg" alt="Milagros Sanabria"><div><h2>Soy Milagros</h2><p class="gris">Tengo 10 años en operaciones. Primero entiendo qué necesitás y después lo armo, ya sea tu CV o la tienda de tu negocio.</p><a class="btn wa" data-wa="Hola Milagros, vi tus paquetes y no sé cuál me conviene. ¿Me ayudás?"><svg aria-hidden="true"><use href="#w"/></svg>Ayudame a elegir</a></div></section>
+</main>
+<footer><div class="c">Precios en pesos argentinos.</div></footer>
+
+<dialog id="dlg" aria-labelledby="dt"><div class="dcab"><h2 id="dt"></h2><button class="x" type="button" aria-label="Cerrar">✕</button></div><div class="dcu" id="dc"></div></dialog>
+
+<template id="m-perfil"><p class="gris">Es una persona inventada. En el tuyo van tus datos reales.</p>
+<h3>Tu CV</h3><div class="hoja"><p class="nom">Laura Ejemplo</p><p class="gris">Administración y atención al cliente · Zona norte</p><h4>Perfil</h4><p>Cinco años en atención y administración. Me gusta que cada cliente se vaya con una respuesta.</p><h4>Experiencia</h4><b>Administrativa · Comercio de barrio</b><ul><li>Facturé unas 60 ventas por día sin atrasos.</li><li>Pasé los reclamos del cuaderno a una planilla compartida.</li><li>Bajé de 3 días a 1 la respuesta a proveedores.</li></ul><h4>Herramientas</h4><p>Excel, Google Sheets, WhatsApp Business</p></div>
+<h3>Tu LinkedIn</h3><div class="hoja li"><div class="por"></div><div class="cu"><div class="av">LE</div><p class="nom">Laura Ejemplo</p><p>Administración y atención al cliente | Facturación, reclamos y proveedores | Excel</p><h4>Acerca de</h4><p>Ordeno lo que llega desordenado: pedidos, facturas y reclamos. Busco sumarme a un equipo de administración en zona norte.</p></div></div>
+<h3>Tu hoja de avisos</h3><div class="tabla"><table><thead><tr><th>Puntaje</th><th>Puesto</th><th>Lo que cumplís</th><th>Lo que falta</th></tr></thead><tbody><tr><td>8,5</td><td>Administrativo/a</td><td>Facturación, Excel</td><td>Nada clave</td></tr><tr><td>7</td><td>Asistente de facturación</td><td>Facturación</td><td>Sistema contable</td></tr><tr><td>6,2</td><td>Recepcionista</td><td>Atención</td><td>Inglés básico</td></tr></tbody></table></div></template>
+
+<template id="m-hoja"><p class="gris">Avisos inventados, para que veas el formato.</p>
+<h3>Tu hoja, cada lunes</h3><div class="tabla"><table><thead><tr><th>Puntaje</th><th>Puesto</th><th>Zona</th><th>Lo que falta</th><th>Link</th></tr></thead><tbody><tr><td>9</td><td>Analista de logística</td><td>Zona norte</td><td>Nada clave</td><td>Postularme</td></tr><tr><td>7,8</td><td>Administrativo/a de depósito</td><td>GBA</td><td>Manejo de SAP</td><td>Postularme</td></tr><tr><td>6,5</td><td>Coordinador/a de entregas</td><td>CABA</td><td>Registro</td><td>Postularme</td></tr></tbody></table></div>
+<h3>Tu guía para la entrevista</h3><div class="hoja"><b>Analista de logística</b><ul><li>Qué hace la empresa, en tres líneas.</li><li>Lo que seguro te preguntan: «¿Cómo ordenás un día con muchos pedidos?»</li><li>Qué experiencia tuya conviene contar ahí.</li><li>Dos preguntas para hacerles vos.</li></ul></div></template>
+
+<template id="m-postulo"><p class="gris">Avisos inventados, para que veas el formato.</p>
+<h3>Cada postulación queda anotada</h3><div class="tabla"><table><thead><tr><th>Fecha</th><th>Puesto</th><th>Por dónde</th><th>Quién</th><th>Estado</th></tr></thead><tbody><tr><td>Lun 4</td><td>Analista de logística</td><td>Web de la empresa</td><td>Milagros</td><td>Enviada</td></tr><tr><td>Lun 4</td><td>Administrativo/a de depósito</td><td>Mail</td><td>Milagros</td><td>Te respondieron</td></tr><tr><td>Mar 5</td><td>Coordinador/a de entregas</td><td>LinkedIn</td><td>Vos</td><td>Lista para enviar</td></tr></tbody></table></div><p>Empiezo por los avisos de prioridad alta. Los de LinkedIn te los dejo listos para que los mandes vos.</p></template>
+
+<template id="m-despegue"><p>Así ven tus productos: con foto, precio y buscador. Eligen y el pedido te llega por WhatsApp.</p><div class="dfotos"><img class="tel" src="img/catalogo.jpg" alt="Catálogo de BnzStore"></div><p class="gris">La foto es de BnzStore, que además es tienda completa. El tuyo va con tus productos, tu logo y tus colores.</p><a class="btn linea" href="https://mila-ops-ia.github.io/servicios/demo-tienda-ar/#/catalogo" target="_blank" rel="noopener">Probar este catálogo ↗</a></template>
+
+<template id="m-estrella"><p>Una tienda como BnzStore, con portada, categorías, ofertas y carrito.</p><div class="dfotos"><img class="tel" src="img/tienda.jpg" alt="Portada de BnzStore"></div><h3>El asistente que responde</h3><div class="chat"><p class="cl">Hola, ¿hacen envíos?</p><p>¡Hola! Sí, a zona norte. ¿Qué estás buscando?</p><p class="cl">Un regalo de hasta $10.000</p><p>Te muestro lo que hay en stock por ese precio 👇</p></div><p class="gris">La charla es un ejemplo.</p><a class="btn linea" href="https://mila-ops-ia.github.io/servicios/demo-tienda-ar/" target="_blank" rel="noopener">Probar la tienda ↗</a></template>
+
+<template id="m-ganador"><p>Además de la tienda, un tablero con lo que ganaste, quién te debe y qué mirar primero.</p><div class="dfotos"><img class="tel" src="img/tienda.jpg" alt="Tienda BnzStore"><img class="tel" src="img/cartera.jpg" alt="Tablero con la ganancia del mes y un aviso de deuda"></div><p class="gris">El tablero es de otra app que armé, para préstamos, con clientes inventados. El tuyo va con tus ventas, tu stock y tus cobros.</p><a class="btn linea" href="https://mila-ops-ia.github.io/servicios/demo-cartera/" target="_blank" rel="noopener">Probar el tablero ↗</a></template>
+
+<script>
+const WHATSAPP="5491171695221";
+// Descuento de lanzamiento: después de esta fecha la página vuelve sola al precio normal
+const PROMO={off:15,hasta:new Date("2027-02-01T00:00:00-03:00"),texto:"15% off de lanzamiento, hasta el 31 de enero"};
+function aplicarPromo(ahora){
+ if(ahora>=PROMO.hasta)return;
+ const $$=n=>"$"+String(n).replace(/\B(?=(\d{3})+$)/g,".");
+ promo.textContent="🎉 "+PROMO.texto;promo.hidden=false;
+ document.querySelectorAll(".pack").forEach(k=>{
+  const pr=k.querySelector(".precio"),antes=pr.firstChild.textContent.trim(),base=+antes.replace(/\D/g,""),hoy=base*(100-PROMO.off)/100,mes=pr.textContent.includes("por mes");
+  const cola=mes?` <small>el primer mes</small>`:pr.querySelector("small")?` <small>única vez</small>`:"";
+  pr.innerHTML=`<s>${antes}</s>${$$(hoy)}${cola}<span class="off">${PROMO.off}% off</span>`;
+  if(mes)pr.insertAdjacentHTML("afterend",`<p class="gris despues">Después, ${antes} por mes</p>`);
+  const w=k.querySelector("[data-wa]");w.dataset.wa=w.dataset.wa.replace(/\(.*?\)/,`(${$$(hoy)}${mes?" el primer mes":""}, con el ${PROMO.off}% de lanzamiento)`);
+ });
+}
+aplicarPromo(new Date());
+document.querySelectorAll("[data-wa]").forEach(a=>{a.href="https://wa.me/"+WHATSAPP+"?text="+encodeURIComponent(a.dataset.wa);a.target="_blank";a.rel="noopener"});
+const WEB="https://mila-ops-ia.github.io/servicios/";
+const TRABAJO=[
+ ["🛍️","Ventas",[["9","Vendedor/a de salón","Zona norte · jornada completa"],["7,5","Ejecutivo/a comercial","CABA · híbrido"],["6,4","Promotor/a","GBA · fines de semana"]]],
+ ["🗂️","Administración",[["8,5","Administrativo/a","CABA · jornada completa"],["7","Asistente de facturación","Zona norte · híbrido"],["6,2","Recepcionista","CABA · medio turno"]]],
+ ["📦","Logística",[["9","Analista de logística","Zona norte · híbrido"],["7,8","Administrativo/a de depósito","GBA · jornada completa"],["6,5","Coordinador/a de entregas","CABA · jornada completa"]]],
+ ["🎧","Atención al cliente",[["8,8","Representante de atención","Remoto · jornada completa"],["7,2","Soporte por chat","Remoto · medio turno"],["6","Cajero/a","Zona norte · rotativo"]]],
+ ["📊","Datos",[["8","Analista de datos jr","CABA · híbrido"],["7,1","Analista de reportes","Remoto · jornada completa"],["6,3","Data entry","Remoto · medio turno"]]]
+];
+const NEGOCIO=[
+ ["🛒","Vender online","Una tienda como BnzStore","Tus clientes eligen solos y el pedido te llega armado.","demo-tienda-ar/"],
+ ["💰","Cobrar a tiempo","Una app que avisa quién te debe","Reemplazó un cuaderno: muestra las cuotas y la mora.","demo-cartera/"],
+ ["🛵","Entregas y gastos","Una app para saber cuánto te queda limpio","Anota entregas, nafta y gastos, y calcula la ganancia por hora.","demo-reparto/"]
+];
+const num=s=>parseFloat(s.replace(",","."));
+function pintar(g,i){
+ document.querySelectorAll(`[data-grupo=${g}] .rubro`).forEach((b,k)=>b.setAttribute("aria-pressed",k===i));
+ if(g==="trabajo")avisos.innerHTML=TRABAJO[i][2].map(a=>`<div class="aviso"><span class="nota">${a[0]}</span><div><b>${a[1]}</b><small>${a[2]}</small></div><span class="prio">${num(a[0])>=7?"Prioridad alta":"Prioridad media"}</span></div>`).join("");
+ else{const n=NEGOCIO[i];demo.innerHTML=`<div class="demo"><div><h3>${n[2]}</h3><p class="gris">${n[3]}</p></div><a class="btn linea" href="${WEB+n[4]}" target="_blank" rel="noopener">Probar la demo ↗</a></div>`}
+}
+for(const [g,l] of [["trabajo",TRABAJO],["negocio",NEGOCIO]]){
+ const caja=document.querySelector(`[data-grupo=${g}]`);
+ l.forEach((r,i)=>{const b=document.createElement("button");b.className="rubro";b.innerHTML=`<i aria-hidden="true">${r[0]}</i>${r[1]}`;b.onclick=()=>pintar(g,i);caja.append(b)});
+ pintar(g,0);
+}
+// Cada entrada tiene su propio link: index.html#trabajo e index.html#negocio
+function abrir(){
+ const id=location.hash.slice(1);
+ for(const p of ["trabajo","negocio"]){document.getElementById(p).hidden=p!==id;document.querySelector(`[data-ir=${p}]`).setAttribute("aria-expanded",p===id)}
+ if(id==="trabajo"||id==="negocio")document.getElementById(id).scrollIntoView();
+}
+document.querySelectorAll("[data-ir]").forEach(b=>b.onclick=()=>{const h="#"+b.dataset.ir;location.hash===h?abrir():location.hash=h});
+addEventListener("hashchange",abrir);abrir();
+const dlg=document.getElementById("dlg");
+document.querySelectorAll("[data-modelo]").forEach(b=>b.onclick=()=>{
+ dt.textContent="Modelo: "+b.closest(".pack").querySelector("h3").textContent.replace(/^\S+\s/,"");
+ dc.replaceChildren(document.getElementById("m-"+b.dataset.modelo).content.cloneNode(true));dlg.showModal();dlg.scrollTop=0});
+dlg.onclick=e=>{if(e.target===dlg||e.target.closest(".x"))dlg.close()};
+</script>
+</body>
+</html>
