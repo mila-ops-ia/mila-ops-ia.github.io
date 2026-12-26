@@ -81,6 +81,10 @@ h2{font-weight:500;font-size:clamp(38px,5.6vw,78px)}h2 b,.frase b{color:var(--v)
 .et p{font-size:19px;max-width:24em;margin-top:14px}.et .rol{font-size:22px;font-weight:600;line-height:1.3;margin-top:34px}
 .et ul{list-style:none}.et li{padding:28px 0;border-top:1px solid rgba(255,255,255,.28)}.e3 li{border-color:rgba(20,20,29,.22)}.et li:first-child{border:0}.et li b{display:block;font:800 clamp(40px,4.6vw,70px)/1 var(--d);letter-spacing:-.045em}.et li span{display:block;font-size:19px;line-height:1.4;margin-top:10px;max-width:24em}
 @media(max-height:700px){.et{position:static}}
+/* muestras */
+.mues{padding:110px 10px 0}.mues .caja{background:#fff;border:1px solid var(--linea);border-radius:var(--r);padding:clamp(34px,5vw,76px);display:grid;grid-template-columns:1fr 1.35fr;gap:clamp(34px,5vw,80px);align-items:center}.mues h2{font-size:clamp(38px,4.8vw,70px)}.mues p{font-size:19px;color:var(--gris);margin:22px 0 30px;max-width:26em}
+.vis{display:grid;grid-template-columns:1fr 1fr;gap:16px}.vis a{border-radius:22px;overflow:hidden;border:1px solid var(--linea);background:var(--fondo);transition:transform .2s,border-color .2s}.vis a:first-child{grid-column:1/-1}.vis a:hover{transform:translateY(-3px);border-color:var(--v)}.vis img{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;object-position:top}.vis a:first-child img{aspect-ratio:2/1}.vis span{display:block;padding:13px 18px 15px;font-weight:600;font-size:16px;line-height:1.3}
+@media(max-width:820px){.mues{padding-top:70px}.mues .caja{grid-template-columns:1fr;padding:34px 22px 22px}.mues p{font-size:17px}.vis{gap:10px}.vis span{font-size:15px;padding:11px 13px 13px}}
 /* proyectos */
 .gal{position:relative;margin-top:150px}
 .gal .fijo{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;display:flex;flex-direction:column;justify-content:center;gap:30px}
@@ -108,7 +112,7 @@ footer{margin:0 10px 10px;background:#12111f;color:#fff;border-radius:99px;paddi
 </style>
 </head>
 <body class="sin">
-<header class="barra" id="barra"><a class="marca" href="#inicio">mila<span>.</span></a><nav aria-label="Secciones"><a href="#como">Qué hago</a><a href="#experiencia">Experiencia</a><a href="#proyectos">Proyectos propios</a><a href="#contacto">Contacto</a><a class="cv" href="cv-milagros-sanabria.pdf" download>CV</a></nav></header>
+<header class="barra" id="barra"><a class="marca" href="#inicio">mila<span>.</span></a><nav aria-label="Secciones"><a href="#como">Qué hago</a><a href="#experiencia">Experiencia</a><a href="#muestras">Muestras</a><a href="#proyectos">Proyectos propios</a><a href="#contacto">Contacto</a><a class="cv" href="cv-milagros-sanabria.pdf" download>CV</a></nav></header>
 <main>
 <section class="hero" id="inicio"><div class="pin"><canvas id="c1" aria-hidden="true"></canvas>
  <div class="nombre"><h1>Milagros <i>Sanabria</i></h1><p>Hago que las operaciones funcionen mejor: ordeno procesos, los mido y sumo IA.</p></div>
@@ -138,6 +142,12 @@ footer{margin:0 10px 10px;background:#12111f;color:#fff;border-radius:99px;paddi
  <article class="et e2"><div><small>2021 – 2025</small><h3>Merz Aesthetics</h3><span class="rub">Farmacéutica</span><p class="rol">De analista a coordinadora de logística</p><p>Me ocupaba de que los productos llegaran a todo el país: stock, operadores logísticos y facturación.</p></div><ul><li><b>0 papel</b><span>pasé los remitos a online y los despachos empezaron a salir más rápido</span></li><li><b>SAP</b><span>fui referente cuando la empresa cambió de sistema, junto con los equipos regionales</span></li><li><b>Equipo</b><span>formé a 2 personas hasta que pudieron trabajar solas</span></li></ul></article>
  <article class="et e3"><div><small>2016 – 2020</small><h3>Johnson &amp; Johnson</h3><span class="rub">Insumos médicos</span><p class="rol">De atención al cliente a analista de logística</p><p>Ahí empecé. Conocí la operación desde adentro: el cliente, el depósito y el transporte.</p></div><ul><li><b>Clientes</b><span>coordiné entregas urgentes de insumos médicos</span></li><li><b>Depósito</b><span>fui key user de SAP: documenté cómo se trabajaba y capacité a los usuarios</span></li><li><b>Tableros</b><span>armé controles y tableros en Power BI para seguir al operador logístico</span></li></ul></article>
 </section>
+
+<section class="mues" id="muestras"><div class="caja"><div><h2>Mirá cómo <b>trabajo</b></h2><p>Planillas, tableros y presentaciones como las que uso en mis proyectos. Se pueden abrir y probar, con números inventados.</p><a class="btn" href="muestras/">Ver las 8 muestras →</a></div><div class="vis">
+ <a href="muestras/business-case/"><img src="muestras/img/business-case.png" alt="" loading="lazy" width="1120" height="700"><span>Business cases de IA</span></a>
+ <a href="muestras/drp-cobertura/"><img src="muestras/img/drp-cobertura.png" alt="" loading="lazy" width="1120" height="700"><span>DRP de distribuidores</span></a>
+ <a href="muestras/implementacion-inventario/"><img src="muestras/img/implementacion-inventario.png" alt="" loading="lazy" width="1120" height="700"><span>Implementación de inventario</span></a>
+</div></div></section>
 
 <section class="gal" id="proyectos"><div class="fijo"><div class="tit"><h2>Mis proyectos <b>propios</b></h2><p>Los armé por mi cuenta, fuera de las empresas. Cada uno resuelve un problema puntual.</p></div><div class="pista" id="pista">
  <div class="gr"><h3>Apps</h3><p>Para dejar el cuaderno y la planilla. Podés probarlas.</p></div>
