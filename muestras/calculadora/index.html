@@ -4,20 +4,20 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Calculadora de Business Case</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
-<style>
+
+
+
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"><style>
   :root{
-    --ink:#14181F;
-    --paper:#E9E4D4;
-    --paper-light:#F3EFE3;
-    --rule:#C6BEA4;
-    --profit:#2F6F4E;
-    --loss:#9C3B2E;
-    --text:#1F242C;
-    --muted:#6B6558;
-    --amber:#B8863A;
+    --ink:#12111f;
+    --paper:#eceafb;
+    --paper-light:#ffffff;
+    --rule:#dcd9ee;
+    --profit:#137a4b;
+    --loss:#b3364b;
+    --text:#14141d;
+    --muted:#5d5d72;
+    --amber:#5b52c8;
   }
   *{box-sizing:border-box;}
   html,body{margin:0;padding:0;}
@@ -50,7 +50,7 @@
     background:linear-gradient(90deg,var(--profit),var(--amber),var(--loss));
   }
   .eyebrow{
-    font-family:'JetBrains Mono',monospace;
+    font-family:Inter,sans-serif;font-variant-numeric:tabular-nums;
     font-size:11px;
     letter-spacing:.14em;
     text-transform:uppercase;
@@ -58,7 +58,7 @@
     margin:0 0 8px;
   }
   .masthead h1{
-    font-family:'Fraunces',serif;
+    font-family:"Bricolage Grotesque",Inter,system-ui,sans-serif;
     font-weight:500;
     font-size:clamp(26px,4vw,36px);
     margin:0 0 6px;
@@ -82,7 +82,7 @@
   @media (max-width:760px){ .col.inputs{ border-right:none; border-bottom:1px solid var(--rule);} }
 
   .section-label{
-    font-family:'JetBrains Mono',monospace;
+    font-family:Inter,sans-serif;font-variant-numeric:tabular-nums;
     font-size:11px;
     letter-spacing:.1em;
     text-transform:uppercase;
@@ -105,9 +105,9 @@
     border:1px solid var(--rule);
     background:var(--paper-light);
     color:var(--text);
-    font-family:'JetBrains Mono',monospace;
+    font-family:Inter,sans-serif;font-variant-numeric:tabular-nums;
     font-size:14px;
-    border-radius:2px;
+    border-radius:10px;
   }
   .field input:focus, .field select:focus{
     outline:2px solid var(--amber);
@@ -117,7 +117,7 @@
 
   table.years{ width:100%; border-collapse:collapse; margin-top:6px; }
   table.years th{
-    font-family:'JetBrains Mono',monospace;
+    font-family:Inter,sans-serif;font-variant-numeric:tabular-nums;
     font-size:10.5px;
     text-transform:uppercase;
     letter-spacing:.06em;
@@ -136,13 +136,13 @@
     padding:6px 6px;
     border:1px solid var(--rule);
     background:var(--paper-light);
-    font-family:'JetBrains Mono',monospace;
+    font-family:Inter,sans-serif;font-variant-numeric:tabular-nums;
     font-size:13px;
     text-align:right;
-    border-radius:2px;
+    border-radius:10px;
   }
   table.years td.yr{
-    font-family:'JetBrains Mono',monospace;
+    font-family:Inter,sans-serif;font-variant-numeric:tabular-nums;
     font-size:13px;
     color:var(--muted);
   }
@@ -153,7 +153,7 @@
   }
   .yr-actions{ display:flex; gap:10px; margin-top:12px; }
   .btn{
-    font-family:'JetBrains Mono',monospace;
+    font-family:Inter,sans-serif;font-variant-numeric:tabular-nums;
     font-size:12px;
     letter-spacing:.03em;
     border:1px solid var(--ink);
@@ -161,7 +161,7 @@
     color:var(--ink);
     padding:8px 14px;
     cursor:pointer;
-    border-radius:2px;
+    border-radius:10px;
   }
   .btn:hover{ background:var(--ink); color:var(--paper-light); }
 
@@ -176,7 +176,7 @@
   .stat-row:last-of-type{ border-bottom:none; }
   .stat-label{ font-size:13px; color:var(--muted); }
   .stat-value{
-    font-family:'JetBrains Mono',monospace;
+    font-family:Inter,sans-serif;font-variant-numeric:tabular-nums;
     font-size:16px;
     font-weight:600;
     font-variant-numeric:tabular-nums;
@@ -191,13 +191,13 @@
     background:var(--paper);
   }
   .verdict .tag{
-    font-family:'JetBrains Mono',monospace;
+    font-family:Inter,sans-serif;font-variant-numeric:tabular-nums;
     font-size:11px;
     text-transform:uppercase;
     letter-spacing:.08em;
     display:inline-block;
     padding:2px 8px;
-    border-radius:2px;
+    border-radius:10px;
     margin-bottom:8px;
   }
   .verdict .tag.pos{ background:var(--profit); color:#fff; }
@@ -221,7 +221,7 @@
     display:flex;
     align-items:center;
     justify-content:center;
-    font-family:'JetBrains Mono',monospace;
+    font-family:Inter,sans-serif;font-variant-numeric:tabular-nums;
     font-size:11px;
     color:#fff;
     border-right:1px solid rgba(0,0,0,.25);
@@ -234,7 +234,7 @@
   .timeline-ticks span{
     flex:1;
     text-align:center;
-    font-family:'JetBrains Mono',monospace;
+    font-family:Inter,sans-serif;font-variant-numeric:tabular-nums;
     font-size:10.5px;
     color:var(--muted);
   }
@@ -243,14 +243,14 @@
     font-size:13px;
     color:var(--text);
   }
-  .timeline-caption strong{ font-family:'JetBrains Mono',monospace; }
+  .timeline-caption strong{ font-family:Inter,sans-serif;font-variant-numeric:tabular-nums; }
 
   footer{
     padding:14px 32px 22px;
     font-size:11px;
     color:var(--muted);
     border-top:1px solid var(--rule);
-    font-family:'JetBrains Mono',monospace;
+    font-family:Inter,sans-serif;font-variant-numeric:tabular-nums;
     display:flex;
     justify-content:space-between;
     align-items:center;
@@ -259,7 +259,7 @@
   }
 
   .download-btn{
-    font-family:'JetBrains Mono',monospace;
+    font-family:Inter,sans-serif;font-variant-numeric:tabular-nums;
     font-size:12px;
     letter-spacing:.03em;
     border:1px solid var(--profit);
@@ -267,12 +267,12 @@
     color:#fff;
     padding:9px 16px;
     cursor:pointer;
-    border-radius:2px;
+    border-radius:10px;
     display:inline-flex;
     align-items:center;
     gap:8px;
   }
-  .download-btn:hover{ background:#255c40; }
+  .download-btn:hover{ background:#4f47b3; }
 
   @media print{
     body{ background:#fff; padding:0; }
@@ -299,20 +299,15 @@
     .body-grid{ grid-template-columns:1fr 1fr; }
     .col.inputs{ border-right:1px solid var(--rule); }
   }
-</style>
+.hero{background:radial-gradient(90% 130% at 85% 110%,#4a41b5 0,#231f55 48%,#12111f 100%);color:#fff;border-radius:32px;padding:26px 34px 34px;margin-bottom:18px;font-family:Inter,sans-serif}.hero .top{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:30px}.hero a{color:#fff;text-decoration:none}.hero .ma{font:800 28px/1 "Bricolage Grotesque",Inter,system-ui,sans-serif;letter-spacing:-.04em}.hero .ma i{font-style:normal;color:#a9a2f7}.hero .vo{font-size:15px;font-weight:600;border:1px solid rgba(255,255,255,.4);border-radius:99px;padding:9px 18px}.hero .vo:hover{background:#fff;color:#14141d}.hero a:focus-visible{outline:3px solid #a9a2f7;outline-offset:3px}.hero .fi{display:flex;align-items:center;justify-content:space-between;gap:30px}.hero h1{font:800 clamp(32px,5vw,58px)/1 "Bricolage Grotesque",Inter,system-ui,sans-serif;letter-spacing:-.035em;text-wrap:balance;margin:0;color:#fff}.hero p{font-size:17px;line-height:1.5;color:#e3e0fb;margin:14px 0 0;max-width:36em}.hero img{width:132px;height:132px;border-radius:50%;object-fit:cover;flex:none;box-shadow:0 0 0 5px rgba(169,162,247,.35)}@media(max-width:700px){.hero{border-radius:24px;padding:20px 20px 24px}.hero .top{margin-bottom:22px}.hero .fi{gap:16px}.hero img{width:84px;height:84px;align-self:flex-start}.hero p{font-size:16px}}.env{max-width:1120px;margin:auto}body{background:#f7f6f9;padding:20px 16px 40px}.sheet{max-width:1120px;border:1px solid var(--rule);border-radius:28px;box-shadow:none;overflow:hidden}.section-label{font:700 20px/1.2 "Bricolage Grotesque",Inter,system-ui,sans-serif;letter-spacing:-.02em;text-transform:none;color:var(--text)}.field label,.stat-label,.verdict p,.timeline-caption{font-size:15px}table.years th,.timeline-ticks span{font-size:13px;text-transform:none;letter-spacing:0}.timeline-seg{font-size:13px}.timeline-bar{border:0;border-radius:12px}.verdict{border:0;border-radius:16px}.verdict .tag{font-size:13px;text-transform:none;letter-spacing:0;border-radius:99px;padding:4px 12px}.btn,.download-btn{font-size:14px;letter-spacing:0;border-radius:99px;font-weight:600}.download-btn{background:var(--amber);border-color:var(--amber)}footer{font-size:14px}table.years td.yr{white-space:nowrap}@media print{.hero .top,.hero img{display:none}}</style>
 </head>
 <body>
 
-<div class="sheet">
-  <div class="masthead">
-    <p class="eyebrow">Herramienta financiera</p>
-    <h1 id="title-display">Calculadora de Business Case</h1>
-    <p>Cargá la inversión inicial y los flujos de cada año para obtener ROI, VAN, TIR y el punto de equilibrio del proyecto.</p>
-  </div>
+<div class="env"><div class="hero"><div class="top"><a class="ma" href="https://mila-ops-ia.github.io/">mila<i>.</i></a><a class="vo" href="../index.html">Todas las muestras</a></div><div class="fi"><div><h1>Calculadora de business case</h1><p>Cargá la inversión y los flujos de cada año, y te muestra ROI, VAN, TIR y cuándo se recupera.</p></div><img src="../img/mili-risa.png" alt="Mili, el avatar de Milagros"></div></div></div><div class="sheet">  
 
   <div class="body-grid">
     <div class="col inputs">
-      <p class="section-label">01 — Datos del proyecto</p>
+      <p class="section-label">Datos del proyecto</p>
 
       <div class="field">
         <label for="projectName">Nombre del caso</label>
@@ -338,7 +333,7 @@
         <input type="number" id="initialInvestment" value="50000" step="100" oninput="renderAll()">
       </div>
 
-      <p class="section-label" style="margin-top:24px;">02 — Flujos por año</p>
+      <p class="section-label" style="margin-top:24px;">Flujos por año</p>
       <table class="years" id="yearsTable">
         <thead>
           <tr>
@@ -357,7 +352,7 @@
     </div>
 
     <div class="col results">
-      <p class="section-label">03 — Resumen financiero</p>
+      <p class="section-label">Resumen financiero: <span id="title-display"></span></p>
 
       <div class="stat-row">
         <span class="stat-label">Ingresos totales</span>
@@ -396,7 +391,7 @@
   </div>
 
   <div class="timeline-wrap">
-    <p class="section-label">04 — Línea de recuperación (flujo acumulado)</p>
+    <p class="section-label">Línea de recuperación (flujo acumulado)</p>
     <div class="timeline-bar" id="timelineBar"></div>
     <div class="timeline-ticks" id="timelineTicks"></div>
     <p class="timeline-caption" id="timelineCaption"></p>

@@ -5,30 +5,30 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Business Cases · muestra con datos inventados</title>
 <script src="chart.js"></script>
-<style>
-@import url('https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600;700&display=swap');
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"><style>
+
 :root {
-  --bg: #0a0b0f;
-  --surface: #14161d;
-  --surface-2: #1a1d26;
-  --border: #262932;
-  --border-strong: #363b48;
-  --text-hi: #f4f4f6;
-  --text-mid: #b5b8c3;
-  --text-low: #9498a6;
-  --gold: #22c55e;
-  --emerald: #34d399;
-  --rose: #fb7185;
-  --orange: #fb923c;
-  --cyan: #38bdf8;
-  --teal: #2dd4bf;
-  --violet: #a78bfa;
+  --bg: #12111f;
+  --surface: #1c1a33;
+  --surface-2: #25224a;
+  --border: #322e5c;
+  --border-strong: #4a4580;
+  --text-hi: #ffffff;
+  --text-mid: #d6d3f7;
+  --text-low: #aeaacb;
+  --gold: #a9a2f7;
+  --emerald: #6fe3a5;
+  --rose: #ff9db0;
+  --orange: #f0a6c4;
+  --cyan: #c9c4fb;
+  --teal: #8f86f0;
+  --violet: #a9a2f7;
 }
 * { box-sizing: border-box; }
 
 body { margin:0; font-family:'Inter',sans-serif; background:var(--bg); color:var(--text-hi); }
-h1,h2,h3,.font-display{ font-family:'Sora',sans-serif; }
-.font-mono{ font-family:'JetBrains Mono',monospace; }
+h1,h2,h3,.font-display{ font-family:"Bricolage Grotesque",Inter,system-ui,sans-serif; }
+.font-mono{ font-family:Inter,sans-serif;font-variant-numeric:tabular-nums; }
 .wrap{ max-width:1180px; margin:0 auto; padding:26px 20px 60px; }
 .card{ background:var(--surface); border:1px solid var(--border); border-radius:14px; }
 .text-hi{ color:var(--text-hi); } .text-mid{ color:var(--text-mid); } .text-low{ color:var(--text-low); }
@@ -39,7 +39,7 @@ header{ border-bottom:1px solid var(--border); position:sticky; top:0; backgroun
 .brand span{ font-size:10px; color:var(--text-low); }
 .segmented{ display:inline-flex; padding:3px; background:var(--surface-2); border:1px solid var(--border); border-radius:999px; gap:2px; }
 .seg-item{ padding:7px 14px; border-radius:999px; font-size:12px; font-weight:600; color:var(--text-mid); white-space:nowrap; cursor:pointer; border:none; background:transparent; transition:all .15s; }
-.seg-item.active{ background:var(--gold); color:#0b1f14; }
+.seg-item.active{ background:var(--gold); color:#12111f; }
 .seg-item:not(.active):hover{ color:var(--text-hi); }
 .kpi-row{ display:grid; grid-template-columns:repeat(4,1fr); gap:14px; }
 @media (max-width:760px){ .kpi-row{ grid-template-columns:repeat(2,1fr); } }
@@ -48,11 +48,11 @@ header{ border-bottom:1px solid var(--border); position:sticky; top:0; backgroun
 .chart-box{ height:280px; }
 @media (max-width:760px){ .chart-box{ height:320px; } }
 .kpi-label{ font-size:11px; color:var(--text-low); }
-.kpi-val{ font-size:19px; font-weight:700; font-family:'JetBrains Mono',monospace; margin-top:3px; }
+.kpi-val{ font-size:19px; font-weight:700; font-family:Inter,sans-serif;font-variant-numeric:tabular-nums; margin-top:3px; }
 .kpi-primary{ padding-bottom:16px; margin-bottom:16px; border-bottom:1px solid var(--border); text-align:center; }
 .kpi-primary .kpi-label{ font-size:11px; text-transform:uppercase; letter-spacing:.06em; }
 .kpi-primary .kpi-val{ font-size:24px; margin-top:4px; }
-.kpi-sub{ font-size:10px; color:var(--text-low); font-family:'JetBrains Mono',monospace; margin-top:2px; }
+.kpi-sub{ font-size:10px; color:var(--text-low); font-family:Inter,sans-serif;font-variant-numeric:tabular-nums; margin-top:2px; }
 details.row{ border-bottom:1px solid var(--border); }
 details.row:last-child{ border-bottom:none; }
 details.row summary{ list-style:none; cursor:pointer; padding:12px 4px; display:flex; align-items:center; gap:10px; }
@@ -60,42 +60,39 @@ details.row summary::-webkit-details-marker{ display:none; }
 .row-caret{ width:16px; height:16px; flex-shrink:0; color:var(--text-low); transition:transform .15s; }
 details.row[open] .row-caret{ transform:rotate(90deg); color:var(--gold); }
 .row-title{ flex:1; font-size:13px; color:var(--text-hi); }
-.row-result{ font-family:'JetBrains Mono',monospace; font-size:12.5px; font-weight:600; text-align:right; white-space:nowrap; }
+.row-result{ font-family:Inter,sans-serif;font-variant-numeric:tabular-nums; font-size:12.5px; font-weight:600; text-align:right; white-space:nowrap; }
 .row-unit{ font-size:10px; color:var(--text-low); width:92px; text-align:right; }
 .row-detail{ padding:2px 4px 16px 30px; }
 .formula-line{ display:flex; justify-content:space-between; gap:14px; font-size:12px; padding:5px 0; border-top:1px dashed var(--border); }
 .formula-line:first-child{ border-top:none; }
 .formula-line .f-label{ color:var(--text-low); }
-.formula-line .f-val{ font-family:'JetBrains Mono',monospace; color:var(--text-mid); text-align:right; }
+.formula-line .f-val{ font-family:Inter,sans-serif;font-variant-numeric:tabular-nums; color:var(--text-mid); text-align:right; }
 .un-kpi-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:12px; }
 @media (max-width:760px){ .un-kpi-grid { grid-template-columns:repeat(2,1fr); } }
 .un-kpi-card { background:var(--surface-2); border:1px solid var(--border); border-radius:10px; padding:14px 12px; text-align:center; display:flex; flex-direction:column; justify-content:center; }
 .un-kpi-label { font-size:11px; color:var(--text-low); font-weight:500; }
-.un-kpi-val { font-size:23px; font-weight:700; font-family:'JetBrains Mono',monospace; margin:4px 0 2px; }
+.un-kpi-val { font-size:23px; font-weight:700; font-family:Inter,sans-serif;font-variant-numeric:tabular-nums; margin:4px 0 2px; }
 .un-kpi-sub { font-size:10px; color:var(--text-low); }
 .section-title{ font-size:11px; font-weight:600; color:var(--text-mid); text-transform:uppercase; letter-spacing:.04em; }
 .dot{ width:8px; height:8px; border-radius:50%; display:inline-block; }
-.input-plain{ background:var(--bg); border:1px solid var(--border-strong); color:var(--text-hi); border-radius:8px; padding:6px 10px; font-size:13px; font-family:'JetBrains Mono',monospace; width:100%; }
+.input-plain{ background:var(--bg); border:1px solid var(--border-strong); color:var(--text-hi); border-radius:8px; padding:6px 10px; font-size:13px; font-family:Inter,sans-serif;font-variant-numeric:tabular-nums; width:100%; }
 .input-plain:focus{ outline:none; border-color:var(--gold); }
 .mini-table{ width:100%; border-collapse:collapse; font-size:11.5px; }
 .mini-table th{ text-align:right; color:var(--text-low); font-weight:600; font-size:10px; text-transform:uppercase; padding:6px 8px; border-bottom:1px solid var(--border); }
 .mini-table th:first-child, .mini-table td:first-child{ text-align:left; }
-.mini-table td{ text-align:right; padding:6px 8px; font-family:'JetBrains Mono',monospace; color:var(--text-mid); border-bottom:1px solid var(--border); }
+.mini-table td{ text-align:right; padding:6px 8px; font-family:Inter,sans-serif;font-variant-numeric:tabular-nums; color:var(--text-mid); border-bottom:1px solid var(--border); }
 .mini-table td:first-child{ color:var(--text-hi); font-family:'Inter',sans-serif; }
 .mini-table tr.hl td{ color:var(--gold); font-weight:600; }
 .brand span,.kpi-sub,.un-kpi-sub,.row-unit,.mini-table th{font-size:12px!important}.kpi-label,.un-kpi-label,.section-title,.mini-table{font-size:13px!important}.row-title,.row-result,.formula-line{font-size:14px!important}
 [style*="font-size:10px"],[style*="font-size:11px"]{font-size:12px!important}.seg-item{font-size:13px}
 button:focus-visible,summary:focus-visible,[data-goto]:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
 @media(max-width:760px){.segmented{max-width:100%;overflow-x:auto}.row-unit{width:74px}.kpi-row{grid-template-columns:1fr!important}.row-detail{padding-left:8px}}
-</style>
+.brand{align-items:center;gap:14px}.brand img{width:60px;height:60px;border-radius:50%;object-fit:cover}.brand h1{font:800 26px/1.1 "Bricolage Grotesque",Inter,system-ui,sans-serif;letter-spacing:-.03em}.brand span{font-size:14px!important;color:#d6d3f7}.brand a{color:#fff}body{background:radial-gradient(80% 60% at 80% 0,#2c2770 0,#12111f 70%) no-repeat #12111f}header{background:#12111f}.card{border-radius:24px}h2.font-display{font-size:26px!important;letter-spacing:-.03em}.seg-item{font-size:14px}</style>
 </head>
 <body>
 <header>
   <div class="headbar">
-    <div class="brand">
-      <h1>Business Cases</h1>
-      <span>Datos inventados · Milagros Sanabria</span>
-    </div>
+    <div class="brand"><img src="../img/mili-feliz.png" alt="Mili, el avatar de Milagros"><div><h1>Business cases de IA</h1><span>Datos inventados. <a href="../index.html">Todas las muestras</a></span></div></div>
     <div class="segmented" id="mainTabs">
       <button class="seg-item active" data-tab="macro">Macro</button>
       <button class="seg-item" data-tab="gestor">Gestor documental</button>
@@ -261,7 +258,7 @@ button:focus-visible,summary:focus-visible,[data-goto]:focus-visible{outline:2px
       <div style="overflow-x:auto;"><table class="mini-table" id="alcance_resumen"></table></div>
       <div style="margin-top:16px; padding:16px; background:var(--surface-2); border:1px solid var(--border); border-radius:10px; text-align:center;">
         <div style="font-size:11px; color:var(--text-low); font-weight:500;">% Crecimiento de Capacidad Operativa</div>
-        <div style="font-size:26px; font-weight:700; color:var(--emerald); font-family:'JetBrains Mono',monospace; margin-top:2px;" id="alcance_pct_crecimiento">+150%</div>
+        <div style="font-size:26px; font-weight:700; color:var(--emerald); font-family:Inter,sans-serif;font-variant-numeric:tabular-nums; margin-top:2px;" id="alcance_pct_crecimiento">+150%</div>
         <div style="font-size:10px; color:var(--text-low); margin-top:2px;">Aumento de volumen procesado con la misma dotación</div>
       </div>
     </div>
@@ -711,10 +708,10 @@ function initCharts(){
   chartFte = new Chart(canvas.getContext('2d'), {
     type:'bar',
     data:{ labels:['Gestor documental','Chat Quality','Agente Quality'],
-      datasets:[{ label:'FTEs', data:[], backgroundColor:['#38bdf8','#34d399','#a78bfa'], borderRadius:4 }] },
+      datasets:[{ label:'FTEs', data:[], backgroundColor:['#c9c4fb','#8077ee','#a9a2f7'], borderRadius:4 }] },
     options:{ indexAxis:'y', responsive:true, maintainAspectRatio:false,
-      scales:{ x:{ grid:{color:'rgba(255,255,255,0.05)'}, ticks:{color:'#9498a6', font:{size:10}, precision:0, callback:v=>Math.round(v)} },
-               y:{ grid:{display:false}, ticks:{color:'#b5b8c3', font:{size:10}} } },
+      scales:{ x:{ grid:{color:'rgba(255,255,255,0.05)'}, ticks:{color:'#aeaacb', font:{size:10}, precision:0, callback:v=>Math.round(v)} },
+               y:{ grid:{display:false}, ticks:{color:'#d6d3f7', font:{size:10}} } },
       plugins:{ legend:{ display:false }, tooltip:{ callbacks:{ label:c=>`${Math.round(c.raw)} FTEs` } } } }
   });
 }
@@ -796,7 +793,7 @@ function renderAlcance(){
       ]),
       `<div style="margin-top:12px; padding:12px 14px; background:var(--surface-2); border:1px solid var(--border); border-radius:10px; display:flex; align-items:center; justify-content:space-between; gap:10px; font-size:12px;">
         <span style="color:var(--text-mid); font-weight:500;">Cobertura proyectada:</span>
-        <span style="font-family:'JetBrains Mono',monospace; font-weight:600; color:var(--emerald); white-space:nowrap;">${Math.round(empresasCubiertas)} de ${D.alcance.empresasTotal} UN <span style="color:var(--rose); font-weight:500; font-size:11px; margin-left:4px;">(falta ${faltan} UN)</span></span>
+        <span style="font-family:Inter,sans-serif;font-variant-numeric:tabular-nums; font-weight:600; color:var(--emerald); white-space:nowrap;">${Math.round(empresasCubiertas)} de ${D.alcance.empresasTotal} UN <span style="color:var(--rose); font-weight:500; font-size:11px; margin-left:4px;">(falta ${faltan} UN)</span></span>
       </div>`
     ].join('');
   }
