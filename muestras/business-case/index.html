@@ -1,0 +1,864 @@
+<!DOCTYPE html>
+<html lang="es" class="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Business Cases · muestra con datos inventados</title>
+<script src="chart.js"></script>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600;700&display=swap');
+:root {
+  --bg: #0a0b0f;
+  --surface: #14161d;
+  --surface-2: #1a1d26;
+  --border: #262932;
+  --border-strong: #363b48;
+  --text-hi: #f4f4f6;
+  --text-mid: #b5b8c3;
+  --text-low: #9498a6;
+  --gold: #22c55e;
+  --emerald: #34d399;
+  --rose: #fb7185;
+  --orange: #fb923c;
+  --cyan: #38bdf8;
+  --teal: #2dd4bf;
+  --violet: #a78bfa;
+}
+* { box-sizing: border-box; }
+
+body { margin:0; font-family:'Inter',sans-serif; background:var(--bg); color:var(--text-hi); }
+h1,h2,h3,.font-display{ font-family:'Sora',sans-serif; }
+.font-mono{ font-family:'JetBrains Mono',monospace; }
+.wrap{ max-width:1180px; margin:0 auto; padding:26px 20px 60px; }
+.card{ background:var(--surface); border:1px solid var(--border); border-radius:14px; }
+.text-hi{ color:var(--text-hi); } .text-mid{ color:var(--text-mid); } .text-low{ color:var(--text-low); }
+header{ border-bottom:1px solid var(--border); position:sticky; top:0; background:var(--bg); z-index:40; }
+.headbar{ max-width:1180px; margin:0 auto; padding:14px 20px; display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap; }
+.brand{ display:flex; align-items:baseline; gap:10px; }
+.brand h1{ font-size:16px; font-weight:600; margin:0; letter-spacing:-.2px; }
+.brand span{ font-size:10px; color:var(--text-low); }
+.segmented{ display:inline-flex; padding:3px; background:var(--surface-2); border:1px solid var(--border); border-radius:999px; gap:2px; }
+.seg-item{ padding:7px 14px; border-radius:999px; font-size:12px; font-weight:600; color:var(--text-mid); white-space:nowrap; cursor:pointer; border:none; background:transparent; transition:all .15s; }
+.seg-item.active{ background:var(--gold); color:#0b1f14; }
+.seg-item:not(.active):hover{ color:var(--text-hi); }
+.kpi-row{ display:grid; grid-template-columns:repeat(4,1fr); gap:14px; }
+@media (max-width:760px){ .kpi-row{ grid-template-columns:repeat(2,1fr); } }
+.chart-grid{ display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+@media (max-width:760px){ .chart-grid{ grid-template-columns:1fr; } }
+.chart-box{ height:280px; }
+@media (max-width:760px){ .chart-box{ height:320px; } }
+.kpi-label{ font-size:11px; color:var(--text-low); }
+.kpi-val{ font-size:19px; font-weight:700; font-family:'JetBrains Mono',monospace; margin-top:3px; }
+.kpi-primary{ padding-bottom:16px; margin-bottom:16px; border-bottom:1px solid var(--border); text-align:center; }
+.kpi-primary .kpi-label{ font-size:11px; text-transform:uppercase; letter-spacing:.06em; }
+.kpi-primary .kpi-val{ font-size:24px; margin-top:4px; }
+.kpi-sub{ font-size:10px; color:var(--text-low); font-family:'JetBrains Mono',monospace; margin-top:2px; }
+details.row{ border-bottom:1px solid var(--border); }
+details.row:last-child{ border-bottom:none; }
+details.row summary{ list-style:none; cursor:pointer; padding:12px 4px; display:flex; align-items:center; gap:10px; }
+details.row summary::-webkit-details-marker{ display:none; }
+.row-caret{ width:16px; height:16px; flex-shrink:0; color:var(--text-low); transition:transform .15s; }
+details.row[open] .row-caret{ transform:rotate(90deg); color:var(--gold); }
+.row-title{ flex:1; font-size:13px; color:var(--text-hi); }
+.row-result{ font-family:'JetBrains Mono',monospace; font-size:12.5px; font-weight:600; text-align:right; white-space:nowrap; }
+.row-unit{ font-size:10px; color:var(--text-low); width:92px; text-align:right; }
+.row-detail{ padding:2px 4px 16px 30px; }
+.formula-line{ display:flex; justify-content:space-between; gap:14px; font-size:12px; padding:5px 0; border-top:1px dashed var(--border); }
+.formula-line:first-child{ border-top:none; }
+.formula-line .f-label{ color:var(--text-low); }
+.formula-line .f-val{ font-family:'JetBrains Mono',monospace; color:var(--text-mid); text-align:right; }
+.un-kpi-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:12px; }
+@media (max-width:760px){ .un-kpi-grid { grid-template-columns:repeat(2,1fr); } }
+.un-kpi-card { background:var(--surface-2); border:1px solid var(--border); border-radius:10px; padding:14px 12px; text-align:center; display:flex; flex-direction:column; justify-content:center; }
+.un-kpi-label { font-size:11px; color:var(--text-low); font-weight:500; }
+.un-kpi-val { font-size:23px; font-weight:700; font-family:'JetBrains Mono',monospace; margin:4px 0 2px; }
+.un-kpi-sub { font-size:10px; color:var(--text-low); }
+.section-title{ font-size:11px; font-weight:600; color:var(--text-mid); text-transform:uppercase; letter-spacing:.04em; }
+.dot{ width:8px; height:8px; border-radius:50%; display:inline-block; }
+.input-plain{ background:var(--bg); border:1px solid var(--border-strong); color:var(--text-hi); border-radius:8px; padding:6px 10px; font-size:13px; font-family:'JetBrains Mono',monospace; width:100%; }
+.input-plain:focus{ outline:none; border-color:var(--gold); }
+.mini-table{ width:100%; border-collapse:collapse; font-size:11.5px; }
+.mini-table th{ text-align:right; color:var(--text-low); font-weight:600; font-size:10px; text-transform:uppercase; padding:6px 8px; border-bottom:1px solid var(--border); }
+.mini-table th:first-child, .mini-table td:first-child{ text-align:left; }
+.mini-table td{ text-align:right; padding:6px 8px; font-family:'JetBrains Mono',monospace; color:var(--text-mid); border-bottom:1px solid var(--border); }
+.mini-table td:first-child{ color:var(--text-hi); font-family:'Inter',sans-serif; }
+.mini-table tr.hl td{ color:var(--gold); font-weight:600; }
+.brand span,.kpi-sub,.un-kpi-sub,.row-unit,.mini-table th{font-size:12px!important}.kpi-label,.un-kpi-label,.section-title,.mini-table{font-size:13px!important}.row-title,.row-result,.formula-line{font-size:14px!important}
+[style*="font-size:10px"],[style*="font-size:11px"]{font-size:12px!important}.seg-item{font-size:13px}
+button:focus-visible,summary:focus-visible,[data-goto]:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
+@media(max-width:760px){.segmented{max-width:100%;overflow-x:auto}.row-unit{width:74px}.kpi-row{grid-template-columns:1fr!important}.row-detail{padding-left:8px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="headbar">
+    <div class="brand">
+      <h1>Business Cases</h1>
+      <span>Datos inventados · Milagros Sanabria</span>
+    </div>
+    <div class="segmented" id="mainTabs">
+      <button class="seg-item active" data-tab="macro">Macro</button>
+      <button class="seg-item" data-tab="gestor">Gestor documental</button>
+      <button class="seg-item" data-tab="chat">Chat Quality</button>
+      <button class="seg-item" data-tab="agente">Agente Quality</button>
+      <button class="seg-item" data-tab="alcance">Alcance</button>
+    </div>
+  </div>
+</header>
+<div class="wrap">
+  <!-- MACRO VIEW -->
+  <section id="view-macro" class="space">
+    <div style="margin-bottom:18px;">
+      <h2 class="font-display text-hi" style="font-size:19px; margin:0 0 4px;">Proyectos vertical Procesos</h2>
+    </div>
+    <div class="chart-grid" id="macroCharts" style="margin-bottom:28px;">
+      <div class="card" style="padding:18px;">
+        <div class="section-title" style="margin-bottom:10px;">Beneficio neto Año 1</div>
+        <div id="macroNetoList"></div>
+      </div>
+      <div class="card" style="padding:18px;">
+        <div class="section-title" style="margin-bottom:10px;">Capacidad liberada (FTEs)</div>
+        <div class="chart-box"><canvas id="chartFte"></canvas></div>
+      </div>
+    </div>
+    <div style="margin-top:28px; margin-bottom:14px;">
+      <h2 class="font-display text-hi" style="font-size:19px; margin:0 0 4px;">Alcance de Cobertura Proyectado</h2>
+    </div>
+    <div class="card" style="padding:18px;">
+      <div class="un-kpi-grid">
+        <div class="un-kpi-card">
+          <div class="un-kpi-label">Capacidad Actual</div>
+          <div class="un-kpi-val text-hi">10 UN</div>
+          <div class="un-kpi-sub">Cobertura hoy</div>
+        </div>
+        <div class="un-kpi-card">
+          <div class="un-kpi-label">Capacidad Máxima</div>
+          <div class="un-kpi-val" style="color:var(--emerald);" id="macro_un_max">25 UN</div>
+          <div class="un-kpi-sub">Con soluciones proyectadas</div>
+        </div>
+        <div class="un-kpi-card">
+          <div class="un-kpi-label">Expansión Estimada</div>
+          <div class="un-kpi-val" style="color:var(--emerald);" id="macro_un_exp">+15 UN</div>
+          <div class="un-kpi-sub">UN adicionales</div>
+        </div>
+        <div class="un-kpi-card">
+          <div class="un-kpi-label">% Cobertura del Grupo</div>
+          <div class="un-kpi-val" style="color:var(--emerald);" id="macro_un_pct">83%</div>
+          <div class="un-kpi-sub">De 30 UN del Grupo</div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <!-- Gestor documental VIEW -->
+  <section id="view-gestor" class="space" style="display:none;">
+    <div class="card" style="padding:20px; margin-bottom:16px;">
+      <div style="display:flex; align-items:center; gap:8px; margin-bottom:14px;">
+        <span class="dot" style="background:var(--text-mid);"></span>
+        <h3 class="font-display" style="font-size:17px; margin:0;">Gestor documental</h3>
+      </div>
+      <div class="kpi-primary" id="gd_hero_box">
+        <div class="kpi-label">Beneficio neto Año 1</div>
+        <div class="kpi-val" style="color:var(--rose);" id="gd_neto1">–</div>
+      </div>
+      <div class="kpi-row" style="grid-template-columns:repeat(3,1fr);">
+        <div><div class="kpi-label">Beneficio neto Año 2+</div><div class="kpi-val" style="color:var(--gold);" id="gd_neto2">–</div></div>
+        <div><div class="kpi-label">Beneficio Bruto anual total</div><div class="kpi-val" style="color:var(--emerald);" id="gd_ahorro">–</div></div>
+        <div><div class="kpi-label">Costo Fase I</div><div class="kpi-val" style="color:var(--rose);" id="gd_capex">-$60.000</div></div>
+      </div>
+    </div>
+    <div class="card" style="padding:20px;">
+      <div class="section-title" style="margin-bottom:6px; text-align:center;">Desglose de cálculo</div>
+      <div id="gd_rows" style="max-width:640px; margin:0 auto;"></div>
+    </div>
+  </section>
+  <!-- CHAT QUALITY VIEW -->
+  <section id="view-chat" class="space" style="display:none;">
+    <div class="card" style="padding:20px; margin-bottom:16px;">
+      <div style="display:flex; align-items:center; gap:8px; margin-bottom:14px;">
+        <span class="dot" style="background:var(--text-mid);"></span>
+        <h3 class="font-display" style="font-size:17px; margin:0;">Chat Quality</h3>
+      </div>
+      <div class="kpi-primary" id="chat_hero_box">
+        <div class="kpi-label">Beneficio neto Año 1</div>
+        <div class="kpi-val" style="color:var(--gold);" id="chat_neto1">–</div>
+      </div>
+      <div class="kpi-row" style="grid-template-columns:repeat(3,1fr);">
+        <div><div class="kpi-label">Beneficio neto Año 2+</div><div class="kpi-val" style="color:var(--emerald);" id="chat_neto2">–</div></div>
+        <div><div class="kpi-label">Beneficio Bruto anual</div><div class="kpi-val" style="color:var(--emerald);" id="chat_ahorro">–</div></div>
+        <div><div class="kpi-label">Costos (integración + tokens)</div><div class="kpi-val" style="color:var(--rose);" id="chat_costos_tot">-$5.800</div></div>
+      </div>
+    </div>
+    <div class="card" style="padding:20px;">
+      <div class="section-title" style="margin-bottom:6px; text-align:center;">Desglose de cálculo</div>
+      <div id="chat_rows" style="max-width:640px; margin:0 auto;"></div>
+    </div>
+  </section>
+  <!-- AGENTE QUALITY VIEW -->
+  <section id="view-agente" class="space" style="display:none;">
+    <div class="card" style="padding:20px; margin-bottom:16px;">
+      <div style="display:flex; align-items:center; gap:8px; margin-bottom:14px;">
+        <span class="dot" style="background:var(--text-mid);"></span>
+        <h3 class="font-display" style="font-size:17px; margin:0;">Agente Quality</h3>
+      </div>
+      <div class="kpi-primary" id="ag_hero_box">
+        <div class="kpi-label">Beneficio neto Año 1</div>
+        <div class="kpi-val" style="color:var(--emerald);" id="ag_ahorro">–</div>
+      </div>
+      <div class="kpi-row" style="grid-template-columns:repeat(3,1fr);">
+        <div><div class="kpi-label">Volumen evaluado</div><div class="kpi-val text-hi" id="ag_vol">–</div></div>
+        <div><div class="kpi-label">Horas liberadas/mes</div><div class="kpi-val text-hi" id="ag_horas">–</div></div>
+        <div><div class="kpi-label">Capacidad liberada (FTE)</div><div class="kpi-val" style="color:var(--gold);" id="ag_fte">–</div></div>
+      </div>
+    </div>
+    <div class="card" style="padding:20px; margin-bottom:16px;">
+      <div class="section-title" style="margin-bottom:10px;">Horas: 100% vs. 70% (BC)</div>
+      <div style="overflow-x:auto;"><table class="mini-table" id="ag_100_70"></table></div>
+    </div>
+    <div class="card" style="padding:20px;">
+      <div class="section-title" style="margin-bottom:6px; text-align:center;">Desglose de cálculo</div>
+      <div id="ag_rows" style="max-width:640px; margin:0 auto;"></div>
+    </div>
+  </section>
+  <!-- ALCANCE VIEW -->
+  <section id="view-alcance" class="space" style="display:none;">
+    <div style="margin-bottom:18px;">
+      <h2 class="font-display text-hi" style="font-size:19px; margin:0 0 4px;">Alcance de Cobertura Proyectado</h2>
+    </div>
+    <div class="card" style="padding:18px; margin-bottom:16px;">
+      <div class="un-kpi-grid">
+        <div class="un-kpi-card">
+          <div class="un-kpi-label">Capacidad Actual</div>
+          <div class="un-kpi-val text-hi">10 UN</div>
+          <div class="un-kpi-sub">Cobertura hoy</div>
+        </div>
+        <div class="un-kpi-card">
+          <div class="un-kpi-label">Capacidad Máxima</div>
+          <div class="un-kpi-val" style="color:var(--emerald);" id="alcance_un_max">25 UN</div>
+          <div class="un-kpi-sub">Con soluciones proyectadas</div>
+        </div>
+        <div class="un-kpi-card">
+          <div class="un-kpi-label">Expansión Estimada</div>
+          <div class="un-kpi-val" style="color:var(--emerald);" id="alcance_un_exp">+15 UN</div>
+          <div class="un-kpi-sub">UN adicionales</div>
+        </div>
+        <div class="un-kpi-card">
+          <div class="un-kpi-label">% Cobertura del Grupo</div>
+          <div class="un-kpi-val" style="color:var(--emerald);" id="alcance_un_pct">83%</div>
+          <div class="un-kpi-sub">De 30 UN del Grupo</div>
+        </div>
+      </div>
+    </div>
+    <div class="card" style="padding:20px; margin-bottom:16px;">
+      <div class="section-title" style="margin-bottom:10px;">Datos base</div>
+      <div id="alcance_base" style="max-width:640px; margin:0 auto;"></div>
+    </div>
+    <div class="card" style="padding:20px; margin-bottom:16px;">
+      <div class="section-title" style="margin-bottom:10px; text-align:center;">Desglose de cálculo</div>
+      <div id="alcance_capacity_rows" style="max-width:640px; margin:0 auto;"></div>
+    </div>
+    <div class="card" style="padding:20px; margin-bottom:16px;">
+      <div class="section-title" style="margin-bottom:10px;">Resumen: HOY vs. PROYECCIÓN</div>
+      <div style="overflow-x:auto;"><table class="mini-table" id="alcance_resumen"></table></div>
+      <div style="margin-top:16px; padding:16px; background:var(--surface-2); border:1px solid var(--border); border-radius:10px; text-align:center;">
+        <div style="font-size:11px; color:var(--text-low); font-weight:500;">% Crecimiento de Capacidad Operativa</div>
+        <div style="font-size:26px; font-weight:700; color:var(--emerald); font-family:'JetBrains Mono',monospace; margin-top:2px;" id="alcance_pct_crecimiento">+150%</div>
+        <div style="font-size:10px; color:var(--text-low); margin-top:2px;">Aumento de volumen procesado con la misma dotación</div>
+      </div>
+    </div>
+    <div class="card" style="padding:20px;">
+      <div class="section-title" style="margin-bottom:10px;">Objetivo 100% (30 UN)</div>
+      <div style="overflow-x:auto;"><table class="mini-table" id="alcance_objetivo_table"></table></div>
+    </div>
+  </section>
+</div>
+<script>
+const D = {
+  tc: 1000,
+  costoMensualGs: 1500000,
+  disponibilidad: 160,
+  dotacion: 10,
+  costoMensualUSD: 1500,
+  gd: {
+    productividad: 20, horasPorUnidad: 8, eficienciaPct: 20,
+    tiempoAhorrado: 1.6, tiempoAhora: 6.4,
+    horasMesAntes: 160, horasMesAhora: 128,
+    ahorroTiempoPersMes: 32, fteIndividual: 0.2, fteEquipo: 2,
+    ahorroMensualUSD: 3000, ahorroMensualGs: 3000000,
+    ahorroAnualProcUSD: 36000, ahorroAnualProcGs: 36000000,
+    firmaUSD: 2400, firmaGs: 2400000,
+    capexUSD: 60000, capexGs: 60000000,
+    soporteUSD: 12000, soporteGs: 12000000
+  },
+  chat: {
+    capexUSD: 4000, capexGs: 4000000,
+    ahorroAnualUSD: 27000, ahorroAnualGs: 27000000,
+    tokensMinUSD: 50, tokensMinGs: 50000,
+    tokensMaxUSD: 250, tokensMaxGs: 250000,
+    tokensAnualUSD: 1800, tokensAnualGs: 1800000,
+    totalColab: 4000, pctAnalizado: 10,
+    busqPorPersona: 8, minAntes: 5, minConAgente: 0.5
+  },
+  agente: {
+    vol: 60,
+    tareas: [
+      { nombre: 'Redactar borrador', h: 1.0 },
+      { nombre: 'Control de riesgo operativo', h: 2.0 },
+      { nombre: 'Análisis AS-IS', h: 6.0 },
+      { nombre: 'Diseño PRE TO-BE', h: 5.0 }
+    ]
+  },
+  alcance: {
+    empresasActuales: 10, empresasPendientes: 20, empresasTotal: 30,
+    horasFTE: 160, docsPorEmpresaMes: 10, ratioSubprocesos: 2.5,
+    docsHoyMes: 100, empresasHoy: 10,
+    horasDocConAgente: 6.4,
+    equipoActual: { personas: 10, horasPersMes: 160 }
+  }
+};
+D.gd.ahorroTotalUSD = D.gd.ahorroAnualProcUSD + D.gd.firmaUSD;
+D.gd.ahorroTotalGs = D.gd.ahorroAnualProcGs + D.gd.firmaGs;
+D.gd.netoAno1USD = D.gd.ahorroTotalUSD - D.gd.capexUSD;
+D.gd.netoAno2USD = D.gd.ahorroTotalUSD - D.gd.soporteUSD;
+D.chat.netoAno1USD = D.chat.ahorroAnualUSD - D.chat.capexUSD - D.chat.tokensAnualUSD;
+D.chat.netoAno2USD = D.chat.ahorroAnualUSD - D.chat.tokensAnualUSD;
+D.chat.fteEstimado = D.chat.ahorroAnualUSD / (D.costoMensualUSD * 12);
+D.agente.horasPorDoc = D.agente.tareas.reduce((a,t)=>a+t.h,0);
+function chatSearchCalc(totalColab, pct){
+  const c = D.chat;
+  const colabAnalizados = totalColab * (pct/100);
+  const volumenMes = colabAnalizados * c.busqPorPersona;
+  const horasAntesMes = volumenMes * c.minAntes / 60;
+  const horasAgenteMes = volumenMes * c.minConAgente / 60;
+  const ahorroHorasMes = horasAntesMes - horasAgenteMes;
+  const fte = ahorroHorasMes / D.disponibilidad;
+  const ahorroGsAno = fte * D.costoMensualGs * 12;
+  const ahorroUSDAno = ahorroGsAno / D.tc;
+  return { colabAnalizados, volumenMes, horasAntesMes, horasAgenteMes, ahorroHorasMes, fte, ahorroGsAno, ahorroUSDAno };
+}
+function agenteCalc(vol = 60){
+  const horasLiberadas = vol * D.agente.horasPorDoc;
+  const fte = horasLiberadas / D.disponibilidad;
+  const ahorroGs = fte * D.costoMensualGs * 12;
+  const ahorroUSD = ahorroGs / D.tc;
+  const tareas = D.agente.tareas.map(t=>{
+    const carga = vol * t.h;
+    const fteT = carga / D.disponibilidad;
+    return {...t, carga, fteT};
+  });
+  return { vol, horasLiberadas, fte, ahorroGs, ahorroUSD, tareas };
+}
+function setHeroBox(id, value){
+  const el = document.getElementById(id);
+  if(!el) return;
+  const val = el.querySelector('.kpi-val');
+  if(val) val.style.color = value >= 0 ? 'var(--emerald)' : 'var(--rose)';
+}
+function fUSD(v, sign){
+  const s = v<0 ? '-' : (sign && v>0 ? '+' : '');
+  return s + '$' + Math.round(Math.abs(v)).toLocaleString('es-PY');
+}
+function fGs(v){
+  return Math.round(Math.abs(v)).toLocaleString('es-PY');
+}
+function fNum(v, dec = 0){ 
+  return v.toLocaleString('es-PY',{minimumFractionDigits:dec,maximumFractionDigits:dec}); 
+}
+function fSmart(v, maxDec = 2){
+  const rounded = Math.round(v * Math.pow(10,maxDec)) / Math.pow(10,maxDec);
+  for(let d=0; d<=maxDec; d++){
+    const f = Math.pow(10,d);
+    if(Math.abs(Math.round(rounded*f)/f - rounded) < 1e-9){
+      return rounded.toLocaleString('es-PY',{minimumFractionDigits:d,maximumFractionDigits:d});
+    }
+  }
+  return rounded.toLocaleString('es-PY',{minimumFractionDigits:maxDec,maximumFractionDigits:maxDec});
+}
+function rowHTML(concepto, resultado, unidad, color, formulaLines){
+  const lines = (formulaLines || []).map(l => {
+    const isHeader = l[1] === '';
+    return `<div class="formula-line" style="${isHeader ? 'padding-top:10px; border-top:none;' : ''}">
+      <span class="f-label" style="${isHeader ? 'color:var(--text-mid); font-weight:600; text-transform:uppercase; font-size:10px; letter-spacing:.03em;' : ''}">${l[0]}</span>
+      <span class="f-val">${l[1]}</span>
+    </div>`;
+  }).join('');
+  return `<details class="row">
+    <summary>
+      <svg class="row-caret" viewBox="0 0 24 24" fill="none"><path d="M9 18l6-6-6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span class="row-title">${concepto}</span>
+      <span class="row-result" style="color:${color}">${resultado}</span>
+      <span class="row-unit">${unidad}</span>
+    </summary>
+    <div class="row-detail">
+      ${lines}
+    </div>
+  </details>`;
+}
+function plainRowHTML(concepto, resultado, unidad, color){
+  return `<div class="row" style="padding:12px 4px; display:flex; align-items:center; gap:10px;">
+    <span style="width:16px; flex-shrink:0;"></span>
+    <span class="row-title">${concepto}</span>
+    <span class="row-result" style="color:${color}">${resultado}</span>
+    <span class="row-unit">${unidad}</span>
+  </div>`;
+}
+function sectionHeaderHTML(label, first, color){
+  const col = color || 'var(--cyan)';
+  return `<div style="padding:${first ? '2px' : '16px'} 4px 6px; font-size:10px; font-weight:700; color:${col}; text-transform:uppercase; letter-spacing:.06em; ${first ? '' : 'border-top:1px solid var(--border); margin-top:6px;'}">${label}</div>`;
+}
+function gdCalc(pct, dotacion){
+  const horasPorUnidad = D.disponibilidad / D.gd.productividad;
+  const tiempoAhorrado = horasPorUnidad * (pct/100);
+  const tiempoAhora = horasPorUnidad - tiempoAhorrado;
+  const horasMesAntes = D.gd.productividad * horasPorUnidad;
+  const horasMesAhora = D.gd.productividad * tiempoAhora;
+  const ahorroPersMes = horasMesAntes - horasMesAhora;
+  const fteIndividual = ahorroPersMes / D.disponibilidad;
+  const fteEquipo = fteIndividual * dotacion;
+  const ahorroMensualGs = fteEquipo * D.costoMensualGs;
+  const ahorroMensualUSD = ahorroMensualGs / D.tc;
+  const ahorroAnualProcGs = ahorroMensualGs * 12;
+  const ahorroAnualProcUSD = ahorroMensualUSD * 12;
+  return { horasPorUnidad, tiempoAhorrado, tiempoAhora, horasMesAntes, horasMesAhora, ahorroPersMes, fteIndividual, fteEquipo, ahorroMensualGs, ahorroMensualUSD, ahorroAnualProcGs, ahorroAnualProcUSD };
+}
+function gdEfficiencyRowHTML(){
+  return `<details class="row" id="gd_eff_row">
+    <summary>
+      <svg class="row-caret" viewBox="0 0 24 24" fill="none"><path d="M9 18l6-6-6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span class="row-title">Eficiencia Procesos (FTE equipo)</span>
+      <span class="row-result" id="gd_eff_result" style="color:var(--gold)">–</span>
+      <span class="row-unit">FTE</span>
+    </summary>
+    <div class="row-detail">
+      <div class="formula-line"><span class="f-label">Dotación equipo</span>
+        <input type="number" id="gd_dotacion" class="input-plain" style="width:110px; text-align:right;" value="10" step="1"></div>
+      <div class="formula-line"><span class="f-label">% Eficiencia Procesos</span>
+        <input type="number" id="gd_pctEficiencia" class="input-plain" style="width:110px; text-align:right;" value="20" step="0.01"></div>
+      <div class="formula-line"><span class="f-label">Tiempo ahorrado/doc</span><span class="f-val" id="gd_tiempoAhorrado">–</span></div>
+      <div class="formula-line"><span class="f-label">Tiempo AHORA/doc</span><span class="f-val" id="gd_tiempoAhora">–</span></div>
+      <div class="formula-line"><span class="f-label">Horas/mes ANTES</span><span class="f-val" id="gd_horasMesAntes">–</span></div>
+      <div class="formula-line"><span class="f-label">Horas/mes AHORA</span><span class="f-val" id="gd_horasMesAhora">–</span></div>
+      <div class="formula-line"><span class="f-label">Beneficio Bruto/persona (mes)</span><span class="f-val" id="gd_ahorroPersMes">–</span></div>
+      <div class="formula-line"><span class="f-label">FTE individual</span><span class="f-val" id="gd_fteIndividual">–</span></div>
+      <div class="formula-line"><span class="f-label">FTE equipo</span><span class="f-val" id="gd_fteEquipo">–</span></div>
+    </div>
+  </details>`;
+}
+function gdResultRowHTML(id, title, unit, color){
+  return `<details class="row" id="${id}_row">
+    <summary>
+      <svg class="row-caret" viewBox="0 0 24 24" fill="none"><path d="M9 18l6-6-6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span class="row-title">${title}</span>
+      <span class="row-result" id="${id}_result" style="color:${color}">–</span>
+      <span class="row-unit">${unit}</span>
+    </summary>
+    <div class="row-detail">
+      <div class="formula-line"><span class="f-label" id="${id}_label">–</span><span class="f-val" id="${id}_formula">–</span></div>
+    </div>
+  </details>`;
+}
+function gdRecalc(){
+  const g = D.gd;
+  const dotEl = document.getElementById('gd_dotacion');
+  const pctEl = document.getElementById('gd_pctEficiencia');
+  const dotacion = dotEl ? (parseFloat(dotEl.value) || 10) : 10;
+  const pct = pctEl ? (parseFloat(pctEl.value) || 20) : 20;
+  const c = gdCalc(pct, dotacion);
+  const effResEl = document.getElementById('gd_eff_result');
+  if(effResEl) effResEl.innerText = fNum(c.fteEquipo,3);
+  if(document.getElementById('gd_tiempoAhorrado')) document.getElementById('gd_tiempoAhorrado').innerText = `${fNum(c.horasPorUnidad,2)}h × ${pct}% = ${fNum(c.tiempoAhorrado,3)}h`;
+  if(document.getElementById('gd_tiempoAhora')) document.getElementById('gd_tiempoAhora').innerText = `${fNum(c.horasPorUnidad,2)}h − ${fNum(c.tiempoAhorrado,3)}h = ${fNum(c.tiempoAhora,3)}h`;
+  if(document.getElementById('gd_horasMesAntes')) document.getElementById('gd_horasMesAntes').innerText = `${g.productividad} × ${fNum(c.horasPorUnidad,2)}h = ${fNum(c.horasMesAntes,2)}h`;
+  if(document.getElementById('gd_horasMesAhora')) document.getElementById('gd_horasMesAhora').innerText = `${g.productividad} × ${fNum(c.tiempoAhora,3)}h = ${fNum(c.horasMesAhora,2)}h`;
+  if(document.getElementById('gd_ahorroPersMes')) document.getElementById('gd_ahorroPersMes').innerText = `${fNum(c.horasMesAntes,2)}h − ${fNum(c.horasMesAhora,2)}h = ${fNum(c.ahorroPersMes,2)}h`;
+  if(document.getElementById('gd_fteIndividual')) document.getElementById('gd_fteIndividual').innerText = `${fNum(c.ahorroPersMes,2)}h ÷ 160h = ${fNum(c.fteIndividual,4)}`;
+  if(document.getElementById('gd_fteEquipo')) document.getElementById('gd_fteEquipo').innerText = `${fNum(c.fteIndividual,4)} × ${dotacion} = ${fNum(c.fteEquipo,3)}`;
+  g.ahorroMensualUSD = c.ahorroMensualUSD; g.ahorroMensualGs = c.ahorroMensualGs;
+  g.ahorroAnualProcUSD = c.ahorroAnualProcUSD; g.ahorroAnualProcGs = c.ahorroAnualProcGs;
+  g.fteEquipo = c.fteEquipo;
+  g.ahorroTotalUSD = g.ahorroAnualProcUSD + g.firmaUSD;
+  g.ahorroTotalGs = g.ahorroAnualProcGs + g.firmaGs;
+  g.netoAno1USD = g.ahorroTotalUSD - g.capexUSD;
+  g.netoAno2USD = g.ahorroTotalUSD - g.soporteUSD;
+  if(document.getElementById('gd_ahorroMensual_result')) document.getElementById('gd_ahorroMensual_result').innerText = fUSD(g.ahorroMensualUSD);
+  if(document.getElementById('gd_ahorroMensual_label')) document.getElementById('gd_ahorroMensual_label').innerText = `${fNum(c.fteEquipo,3)} × 1.500.000`;
+  if(document.getElementById('gd_ahorroMensual_formula')) document.getElementById('gd_ahorroMensual_formula').innerText = fGs(g.ahorroMensualGs);
+  if(document.getElementById('gd_ahorroAnualProc_result')) document.getElementById('gd_ahorroAnualProc_result').innerText = fUSD(g.ahorroAnualProcUSD);
+  if(document.getElementById('gd_ahorroAnualProc_label')) document.getElementById('gd_ahorroAnualProc_label').innerText = '× 12 meses';
+  if(document.getElementById('gd_ahorroAnualProc_formula')) document.getElementById('gd_ahorroAnualProc_formula').innerText = fGs(g.ahorroAnualProcGs);
+  if(document.getElementById('gd_neto1_result')) document.getElementById('gd_neto1_result').innerText = fUSD(g.netoAno1USD, true);
+  if(document.getElementById('gd_neto1_label')) document.getElementById('gd_neto1_label').innerText = 'Beneficio Bruto − Costo';
+  if(document.getElementById('gd_neto1_formula')) document.getElementById('gd_neto1_formula').innerText = `${fUSD(g.ahorroTotalUSD)} − ${fUSD(g.capexUSD)}`;
+  if(document.getElementById('gd_neto2_result')) document.getElementById('gd_neto2_result').innerText = fUSD(g.netoAno2USD, true);
+  if(document.getElementById('gd_neto2_label')) document.getElementById('gd_neto2_label').innerText = 'Beneficio Bruto − Soporte';
+  if(document.getElementById('gd_neto2_formula')) document.getElementById('gd_neto2_formula').innerText = `${fUSD(g.ahorroTotalUSD)} − ${fUSD(g.soporteUSD)}`;
+  if(document.getElementById('gd_ahorro')) document.getElementById('gd_ahorro').innerText = fUSD(g.ahorroTotalUSD, true);
+  if(document.getElementById('gd_neto1')) document.getElementById('gd_neto1').innerText = fUSD(g.netoAno1USD, true);
+  setHeroBox('gd_hero_box', g.netoAno1USD);
+  if(document.getElementById('gd_neto2')) document.getElementById('gd_neto2').innerText = fUSD(g.netoAno2USD, true);
+  renderMacro();
+}
+function renderGD(){
+  const g = D.gd;
+  const rows = [
+    sectionHeaderHTML('Cálculo de Capacity', true, 'var(--cyan)'),
+    plainRowHTML('Costo mensual/recurso', fGs(D.costoMensualGs), '', 'var(--text-hi)'),
+    plainRowHTML('Tipo de cambio (TC)', D.tc.toLocaleString('es-PY'), '$ local/USD', 'var(--text-hi)'),
+    rowHTML('Costo mensual equiv.', fUSD(D.costoMensualUSD), 'USD', 'var(--text-hi)',
+      [['$ local ÷ TC', `1.500.000 / 1.000`]]),
+    plainRowHTML('Disponibilidad mensual', '160', 'Horas/Mes', 'var(--text-hi)'),
+    plainRowHTML('Productividad', '20', 'Docs/mes-persona', 'var(--text-hi)'),
+    rowHTML('Horas requeridas/doc', fNum(g.horasPorUnidad,2), 'Horas/Doc', 'var(--text-hi)',
+      [['160 ÷ 20', fNum(g.horasPorUnidad,2)+' h']]),
+    sectionHeaderHTML('Eficiencia', false, 'var(--emerald)'),
+    gdEfficiencyRowHTML(),
+    gdResultRowHTML('gd_ahorroMensual', 'Beneficio Bruto mensual', 'USD/Mes', 'var(--emerald)'),
+    gdResultRowHTML('gd_ahorroAnualProc', 'Beneficio Bruto anual Procesos', 'USD/Año', 'var(--emerald)'),
+    sectionHeaderHTML('Costos e ingresos adicionales', false, 'var(--rose)'),
+    rowHTML('Beneficio Bruto Firma digital', fUSD(g.firmaUSD), 'USD/Año', 'var(--emerald)',
+      [
+        ['Precio unitario anual', '$240'],
+        ['Precio mensual/unidad = $240 ÷ 12', '$20'],
+        ['FTE equipo de Procesos', '10'],
+        ['Ahorro mensual = $20 × 10 FTE', '$200'],
+        ['Ahorro anual = × 12 meses', fUSD(g.firmaUSD)]
+      ]),
+    plainRowHTML('Costo Fase I', fUSD(-g.capexUSD), 'USD (único)', 'var(--rose)'),
+    plainRowHTML('Soporte Año 2+', fUSD(-g.soporteUSD), 'USD/Año', 'var(--rose)'),
+    sectionHeaderHTML('Resultado Final', false, 'var(--gold)'),
+    gdResultRowHTML('gd_neto1', 'Beneficio neto Año 1', 'USD', 'var(--rose)'),
+    gdResultRowHTML('gd_neto2', 'Beneficio Año 2+', 'USD', 'var(--gold)')
+  ];
+  const container = document.getElementById('gd_rows');
+  if(container) container.innerHTML = rows.join('');
+  if(document.getElementById('gd_dotacion')) document.getElementById('gd_dotacion').addEventListener('input', gdRecalc);
+  if(document.getElementById('gd_pctEficiencia')) document.getElementById('gd_pctEficiencia').addEventListener('input', gdRecalc);
+  gdRecalc();
+}
+function chatSearchRowHTML(){
+  return `<details class="row" id="chat_search_row">
+    <summary>
+      <svg class="row-caret" viewBox="0 0 24 24" fill="none"><path d="M9 18l6-6-6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span class="row-title">Beneficio Bruto búsquedas (anual)</span>
+      <span class="row-result" id="chat_search_result" style="color:var(--emerald)">–</span>
+      <span class="row-unit">USD/Año</span>
+    </summary>
+    <div class="row-detail">
+      <div class="formula-line"><span class="f-label">Total de colaboradores</span>
+        <input type="number" id="chat_totalColab" class="input-plain" style="width:110px; text-align:right;" value="${D.chat.totalColab}" step="100"></div>
+      <div class="formula-line"><span class="f-label">% analizado</span>
+        <input type="number" id="chat_pctAnalizado" class="input-plain" style="width:110px; text-align:right;" value="${D.chat.pctAnalizado}" step="1"></div>
+      <div class="formula-line"><span class="f-label">Colaboradores analizados</span><span class="f-val" id="chat_colabAnalizados">–</span></div>
+      <div class="formula-line"><span class="f-label">Búsquedas/mes por persona</span><span class="f-val">${fNum(D.chat.busqPorPersona,1)}</span></div>
+      <div class="formula-line"><span class="f-label">Tiempo antes → proyectado</span><span class="f-val">${fNum(D.chat.minAntes,1)} min → ${fNum(D.chat.minConAgente,1)} min</span></div>
+      <div class="formula-line"><span class="f-label">Volumen</span><span class="f-val" id="chat_volumenMes">–</span></div>
+      <div class="formula-line"><span class="f-label">Horas antes → proyectado</span><span class="f-val" id="chat_horasAntesAgente">–</span></div>
+      <div class="formula-line"><span class="f-label">Beneficio Bruto</span><span class="f-val" id="chat_ahorroHorasFte">–</span></div>
+      <div class="formula-line"><span class="f-label">Beneficio Bruto anual</span><span class="f-val" id="chat_ahorroAnualDetalle">–</span></div>
+    </div>
+  </details>`;
+}
+function chatSearchRecalc(){
+  const totalEl = document.getElementById('chat_totalColab');
+  const pctEl = document.getElementById('chat_pctAnalizado');
+  const totalColab = totalEl ? (parseFloat(totalEl.value) || 0) : 4000;
+  const pct = pctEl ? (parseFloat(pctEl.value) || 0) : 10;
+  const s = chatSearchCalc(totalColab, pct);
+  if(document.getElementById('chat_search_result')) document.getElementById('chat_search_result').innerText = fUSD(s.ahorroUSDAno, true);
+  if(document.getElementById('chat_colabAnalizados')) document.getElementById('chat_colabAnalizados').innerText = fNum(s.colabAnalizados,0);
+  if(document.getElementById('chat_volumenMes')) document.getElementById('chat_volumenMes').innerText = fNum(s.volumenMes,0) + ' búsq/mes';
+  if(document.getElementById('chat_horasAntesAgente')) document.getElementById('chat_horasAntesAgente').innerText = `${fNum(s.horasAntesMes,1)}h → ${fNum(s.horasAgenteMes,1)}h`;
+  if(document.getElementById('chat_ahorroHorasFte')) document.getElementById('chat_ahorroHorasFte').innerText = `${fNum(s.ahorroHorasMes,1)} h/mes (${fNum(s.fte,2)} FTE)`;
+  if(document.getElementById('chat_ahorroAnualDetalle')) document.getElementById('chat_ahorroAnualDetalle').innerText = `${fGs(s.ahorroGsAno)} → ${fUSD(s.ahorroUSDAno)}`;
+  D.chat.ahorroAnualUSD = s.ahorroUSDAno;
+  D.chat.ahorroAnualGs = s.ahorroGsAno;
+  D.chat.netoAno1USD = D.chat.ahorroAnualUSD - D.chat.capexUSD - D.chat.tokensAnualUSD;
+  D.chat.netoAno2USD = D.chat.ahorroAnualUSD - D.chat.tokensAnualUSD;
+  D.chat.fteEstimado = D.chat.ahorroAnualUSD / (D.costoMensualUSD * 12);
+  if(document.getElementById('chat_ahorro')) document.getElementById('chat_ahorro').innerText = fUSD(D.chat.ahorroAnualUSD, true);
+  if(document.getElementById('chat_neto1')) document.getElementById('chat_neto1').innerText = fUSD(D.chat.netoAno1USD, true);
+  setHeroBox('chat_hero_box', D.chat.netoAno1USD);
+  if(document.getElementById('chat_neto1_result')) document.getElementById('chat_neto1_result').innerText = fUSD(D.chat.netoAno1USD, true);
+  if(document.getElementById('chat_neto1_formula')) document.getElementById('chat_neto1_formula').innerText = `${fUSD(D.chat.ahorroAnualUSD)} − ${fUSD(D.chat.capexUSD)} − ${fUSD(D.chat.tokensAnualUSD)}`;
+  if(document.getElementById('chat_neto2')) document.getElementById('chat_neto2').innerText = fUSD(D.chat.netoAno2USD, true);
+  if(document.getElementById('chat_neto2_result')) document.getElementById('chat_neto2_result').innerText = fUSD(D.chat.netoAno2USD, true);
+  if(document.getElementById('chat_neto2_formula')) document.getElementById('chat_neto2_formula').innerText = `${fUSD(D.chat.ahorroAnualUSD)} − ${fUSD(D.chat.tokensAnualUSD)}`;
+  renderMacro();
+}
+function renderChat(){
+  const c = D.chat;
+  const rows = [
+    sectionHeaderHTML('Costos', true, 'var(--rose)'),
+    plainRowHTML('Costo integración', fUSD(-c.capexUSD), 'USD (único)', 'var(--rose)'),
+    rowHTML('Tokens IA (anual)', fUSD(-c.tokensAnualUSD), 'USD/Año', 'var(--rose)',
+      [
+        ['Costo mínimo mensual', fUSD(-c.tokensMinUSD)],
+        ['Costo máximo mensual', fUSD(-c.tokensMaxUSD)],
+        ['Promedio mensual = (mín + máx) ÷ 2', fUSD(-(c.tokensMinUSD+c.tokensMaxUSD)/2)],
+        ['Costo anual = promedio × 12 meses', fUSD(-c.tokensAnualUSD)]
+      ]),
+    sectionHeaderHTML('Eficiencia', false, 'var(--emerald)'),
+    chatSearchRowHTML(),
+    sectionHeaderHTML('Resultado Final', false, 'var(--gold)'),
+    `<details class="row">
+      <summary>
+        <svg class="row-caret" viewBox="0 0 24 24" fill="none"><path d="M9 18l6-6-6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span class="row-title">Beneficio neto Año 1</span>
+        <span class="row-result" id="chat_neto1_result" style="color:var(--gold)">–</span>
+        <span class="row-unit">USD</span>
+      </summary>
+      <div class="row-detail">
+        <div class="formula-line"><span class="f-label">Beneficio Bruto − Costo − Tokens</span><span class="f-val" id="chat_neto1_formula">–</span></div>
+      </div>
+    </details>`,
+    `<details class="row">
+      <summary>
+        <svg class="row-caret" viewBox="0 0 24 24" fill="none"><path d="M9 18l6-6-6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span class="row-title">Beneficio neto Año 2+</span>
+        <span class="row-result" id="chat_neto2_result" style="color:var(--emerald)">–</span>
+        <span class="row-unit">USD</span>
+      </summary>
+      <div class="row-detail">
+        <div class="formula-line"><span class="f-label">Beneficio Bruto − Tokens</span><span class="f-val" id="chat_neto2_formula">–</span></div>
+      </div>
+    </details>`
+  ];
+  const container = document.getElementById('chat_rows');
+  if(container) container.innerHTML = rows.join('');
+  if(document.getElementById('chat_totalColab')) document.getElementById('chat_totalColab').addEventListener('input', chatSearchRecalc);
+  if(document.getElementById('chat_pctAnalizado')) document.getElementById('chat_pctAnalizado').addEventListener('input', chatSearchRecalc);
+  if(document.getElementById('chat_costos_tot')) document.getElementById('chat_costos_tot').innerText = fUSD(-(c.capexUSD + c.tokensAnualUSD), true);
+  chatSearchRecalc();
+}
+function renderAgente(){
+  const r = agenteCalc(60);
+  if(document.getElementById('ag_vol')) document.getElementById('ag_vol').innerText = `${r.vol} docs/mes`;
+  if(document.getElementById('ag_horas')) document.getElementById('ag_horas').innerText = fSmart(r.horasLiberadas,2) + ' h';
+  if(document.getElementById('ag_fte')) document.getElementById('ag_fte').innerText = fSmart(r.fte,2) + ' FTE';
+  if(document.getElementById('ag_ahorro')) document.getElementById('ag_ahorro').innerText = fUSD(r.ahorroUSD, true);
+  setHeroBox('ag_hero_box', r.ahorroUSD);
+  const rows = sectionHeaderHTML('Cálculo de Capacity', true, 'var(--cyan)') + r.tareas.map(t => rowHTML(
+    t.nombre, fSmart(t.fteT,2)+' FTE', `${fSmart(t.carga,2)} h/mes`, 'var(--text-hi)',
+    [
+      ['h/doc', fSmart(t.h,2)],
+      ['Carga = h × vol', `${fSmart(t.h,2)} × ${r.vol}`],
+      ['FTE = carga ÷ 160', fSmart(t.fteT,2)]
+    ]
+  )).join('') + rowHTML(
+    'Total — capacidad liberada', fSmart(r.fte,2)+' FTE', `${fSmart(r.horasLiberadas,2)} h/mes`, 'var(--gold)',
+    [
+      ['h/doc total', fSmart(D.agente.horasPorDoc,2)],
+      ['Beneficio Bruto = FTE × costo × 12', fGs(r.ahorroGs)]
+    ]
+  ) + sectionHeaderHTML('Resultado Final', false, 'var(--gold)') + rowHTML(
+    'Beneficio neto Año 1', fUSD(r.ahorroUSD, true), 'USD/Año', 'var(--emerald)',
+    [
+      ['FTE liberado × costo mensual × 12', `${fSmart(r.fte,2)} × 1.500.000 × 12`],
+      ['Equivalente $ local', fGs(r.ahorroGs)]
+    ]
+  );
+  if(document.getElementById('ag_rows')) document.getElementById('ag_rows').innerHTML = rows;
+  const pct70Rows = D.agente.tareas.map(t=>{
+    const h100 = t.h / 0.7;
+    return `<tr><td>${t.nombre}</td><td>${fSmart(h100,2)}</td><td>${fSmart(t.h,2)}</td></tr>`;
+  }).join('');
+  const tot100 = D.agente.horasPorDoc / 0.7;
+  if(document.getElementById('ag_100_70')){
+    document.getElementById('ag_100_70').innerHTML =
+      `<tr><th>Tarea</th><th>100% (h/doc)</th><th>70% tomado (h/doc)</th></tr>` +
+      pct70Rows +
+      `<tr class="hl"><td>Total</td><td>${fSmart(tot100,2)}</td><td>${fSmart(D.agente.horasPorDoc,2)}</td></tr>`;
+  }
+}
+let chartFte;
+function renderMacro(){
+  const ag = agenteCalc(60);
+  const totalNetoAno1 = D.gd.netoAno1USD + D.chat.netoAno1USD + ag.ahorroUSD;
+  const netoItems = [
+    { nombre:'Gestor documental', dot:'var(--text-mid)', tab:'gestor', neto: D.gd.netoAno1USD, sub:'Neto Año 1' },
+    { nombre:'Chat Quality', dot:'var(--text-mid)', tab:'chat', neto: D.chat.netoAno1USD, sub:'Neto Año 1' },
+    { nombre:'Agente Quality', dot:'var(--text-mid)', tab:'agente', neto: ag.ahorroUSD, sub:'Sin costo documentado' }
+  ];
+  const macroNetoEl = document.getElementById('macroNetoList');
+  if(macroNetoEl){
+    macroNetoEl.innerHTML = netoItems.map(it => `
+      <div class="row" style="padding:12px 4px; display:flex; align-items:center; gap:10px; cursor:pointer;" data-goto="${it.tab}">
+        <span class="dot" style="background:${it.dot};"></span>
+        <span class="row-title">${it.nombre}</span>
+        <span class="row-result" style="color:${it.neto >= 0 ? 'var(--emerald)' : 'var(--rose)'}">${fUSD(it.neto, true)}</span>
+        <span class="row-unit">${it.sub}</span>
+      </div>`).join('') + `
+      <div class="row" style="padding:14px 4px 6px; display:flex; align-items:center; gap:10px; border-top:1px solid var(--border-strong); margin-top:8px;">
+        <span class="dot" style="background:var(--gold);"></span>
+        <span class="row-title" style="font-weight:700; color:var(--text-hi);">TOTAL CONSOLIDADO</span>
+        <span class="row-result" style="font-size:15px; font-weight:700; color:${totalNetoAno1 >= 0 ? 'var(--emerald)' : 'var(--rose)'}">${fUSD(totalNetoAno1, true)}</span>
+        <span class="row-unit" style="font-weight:600; color:var(--gold);">Año 1</span>
+      </div>`;
+    document.querySelectorAll('#macroNetoList [data-goto]').forEach(el=>{
+      el.addEventListener('click', ()=>{
+        const tabBtn = document.querySelector(`#mainTabs [data-tab="${el.dataset.goto}"]`);
+        if(tabBtn) tabBtn.click();
+      });
+    });
+  }
+  if(chartFte && chartFte.data && chartFte.data.datasets[0]){
+    chartFte.data.datasets[0].data = [D.gd.fteEquipo, D.chat.fteEstimado, ag.fte];
+    chartFte.update();
+  }
+}
+function initCharts(){
+  const canvas = document.getElementById('chartFte');
+  if(!canvas) return;
+  chartFte = new Chart(canvas.getContext('2d'), {
+    type:'bar',
+    data:{ labels:['Gestor documental','Chat Quality','Agente Quality'],
+      datasets:[{ label:'FTEs', data:[], backgroundColor:['#38bdf8','#34d399','#a78bfa'], borderRadius:4 }] },
+    options:{ indexAxis:'y', responsive:true, maintainAspectRatio:false,
+      scales:{ x:{ grid:{color:'rgba(255,255,255,0.05)'}, ticks:{color:'#9498a6', font:{size:10}, precision:0, callback:v=>Math.round(v)} },
+               y:{ grid:{display:false}, ticks:{color:'#b5b8c3', font:{size:10}} } },
+      plugins:{ legend:{ display:false }, tooltip:{ callbacks:{ label:c=>`${Math.round(c.raw)} FTEs` } } } }
+  });
+}
+function renderAlcance(){
+  const ea = D.alcance.equipoActual;
+  const capacidadMes = ea.personas * ea.horasPersMes;
+  const horasDoc = D.alcance.horasDocConAgente;
+  const docsConAgente = capacidadMes / horasDoc;
+  const empresasCubiertas = docsConAgente / D.alcance.docsPorEmpresaMes;
+  const expansion = empresasCubiertas - D.alcance.empresasHoy;
+  const pctGrupo = (empresasCubiertas / D.alcance.empresasTotal) * 100;
+  const faltan = Math.max(0, Math.round(D.alcance.empresasTotal - empresasCubiertas));
+  ['macro_un_max','alcance_un_max'].forEach(id => {
+    const el = document.getElementById(id);
+    if(el) el.innerText = `${Math.round(empresasCubiertas)} UN`;
+  });
+  ['macro_un_exp','alcance_un_exp'].forEach(id => {
+    const el = document.getElementById(id);
+    if(el) el.innerText = `+${Math.round(expansion)} UN`;
+  });
+  ['macro_un_pct','alcance_un_pct'].forEach(id => {
+    const el = document.getElementById(id);
+    if(el) el.innerText = `${Math.round(pctGrupo)}%`;
+  });
+  const gvBaseEl = document.getElementById('alcance_base');
+  if(gvBaseEl){
+    gvBaseEl.innerHTML = [
+      plainRowHTML('Dotación del equipo de Procesos', `${ea.personas}`, 'personas', 'var(--text-hi)'),
+      plainRowHTML('Tiempo por documento proyectado', `${D.alcance.horasDocConAgente}`, 'h/doc', 'var(--text-hi)'),
+      rowHTML('Volumen procesado hoy', `${fNum(Math.round(D.alcance.docsHoyMes),0)}`, 'docs/mes', 'var(--text-hi)', [
+        ['Planning anual subprocesos', '3.000 subprocesos/año'],
+        ['Documentos/año (÷ 2,5 ratio)', '1.200 docs/año'],
+        ['Documentos/mes (÷ 12 meses)', `${fNum(Math.round(D.alcance.docsHoyMes),0)} docs/mes`]
+      ]),
+      rowHTML('Demanda promedio por UN', `${fSmart(D.alcance.docsPorEmpresaMes,2)}`, 'docs/UN/mes', 'var(--text-hi)', [
+        ['Fórmula = docs/mes hoy ÷ UN atendidas hoy', `${fNum(Math.round(D.alcance.docsHoyMes),0)} ÷ ${D.alcance.empresasHoy} = ${fSmart(D.alcance.docsPorEmpresaMes,2)} docs/UN`]
+      ]),
+      rowHTML('Total empresas del Grupo', `${D.alcance.empresasTotal}`, 'UN', 'var(--text-hi)', [
+        ['Empresas atendidas actualmente', `${D.alcance.empresasActuales} UN`],
+        ['Empresas pendientes de incorporación', `${D.alcance.empresasPendientes} UN`],
+        ['Total de empresas del Grupo (100%)', `${D.alcance.empresasTotal} UN`]
+      ])
+    ].join('');
+  }
+  const gvCapEl = document.getElementById('alcance_capacity_rows');
+  if(gvCapEl){
+    gvCapEl.innerHTML = [
+      sectionHeaderHTML('Capacidad Operativa del Equipo', true, 'var(--cyan)'),
+      rowHTML('Capacidad disponible del equipo', `${fNum(capacidadMes,0)}`, 'h/mes', 'var(--text-hi)', [
+        ['Dotación equipo (FTE)', `${ea.personas} personas`],
+        ['Horas mensuales disponibles por persona', `${ea.horasPersMes} h/mes`],
+        ['Fórmula = personas × horas/mes', `${ea.personas} × ${ea.horasPersMes} = ${fNum(capacidadMes,0)} h/mes`]
+      ]),
+      rowHTML('Capacidad de procesamiento proyectada', `${fNum(Math.round(docsConAgente),0)}`, 'docs/mes', 'var(--text-hi)', [
+        ['Horas requeridas por documento (proyectado)', `${D.alcance.horasDocConAgente} h/doc`],
+        ['Capacidad mensual disponible', `${fNum(capacidadMes,0)} h/mes`],
+        ['Fórmula = h/mes disponibles ÷ h/doc', `${fNum(capacidadMes,0)} ÷ ${D.alcance.horasDocConAgente} = ${fNum(Math.round(docsConAgente),0)} docs/mes`]
+      ]),
+      sectionHeaderHTML('Cobertura de Unidades de Negocio', false, 'var(--emerald)'),
+      rowHTML('Tasa de demanda por UN', `${fSmart(D.alcance.docsPorEmpresaMes,2)}`, 'docs/UN/mes', 'var(--text-hi)', [
+        ['Documentos procesados/mes (HOY)', `${fNum(Math.round(D.alcance.docsHoyMes),0)} docs/mes`],
+        ['Unidades de Negocio atendidas (HOY)', `${D.alcance.empresasHoy} UN`],
+        ['Fórmula = docs/mes hoy ÷ UN atendidas hoy', `${fNum(Math.round(D.alcance.docsHoyMes),0)} ÷ ${D.alcance.empresasHoy} = ${fSmart(D.alcance.docsPorEmpresaMes,2)} docs/UN`]
+      ]),
+      rowHTML('Capacidad Máxima de UN proyectada', `${Math.round(empresasCubiertas)}`, 'UN', 'var(--emerald)', [
+        ['Documentos/mes proyectados', `${fNum(Math.round(docsConAgente),0)} docs/mes`],
+        ['Demanda promedio por UN', `${fSmart(D.alcance.docsPorEmpresaMes,2)} docs/UN/mes`],
+        ['Fórmula = docs/mes alcanzables ÷ demanda por UN', `${fNum(Math.round(docsConAgente),0)} ÷ ${fSmart(D.alcance.docsPorEmpresaMes,2)} = ${fSmart(empresasCubiertas,1)} → ${Math.round(empresasCubiertas)} UN`]
+      ]),
+      rowHTML('Expansión de cobertura', `+${Math.round(expansion)}`, 'UN adicionales', 'var(--emerald)', [
+        ['Capacidad Máxima proyectada', `${Math.round(empresasCubiertas)} UN`],
+        ['Cobertura actual (HOY)', `${D.alcance.empresasHoy} UN`],
+        ['Fórmula = Capacidad Máxima − Cobertura Actual', `${Math.round(empresasCubiertas)} − ${D.alcance.empresasHoy} = +${Math.round(expansion)} UN`]
+      ]),
+      rowHTML('% Cobertura sobre el Grupo', `${Math.round(pctGrupo)}%`, '% del Grupo', 'var(--gold)', [
+        ['Capacidad Máxima proyectada', `${Math.round(empresasCubiertas)} UN`],
+        ['Total empresas del Grupo', `${D.alcance.empresasTotal} UN`],
+        ['Fórmula = Capacidad Máxima ÷ Total Grupo', `${Math.round(empresasCubiertas)} ÷ ${D.alcance.empresasTotal} = ${pctGrupo.toFixed(1)}%`]
+      ]),
+      `<div style="margin-top:12px; padding:12px 14px; background:var(--surface-2); border:1px solid var(--border); border-radius:10px; display:flex; align-items:center; justify-content:space-between; gap:10px; font-size:12px;">
+        <span style="color:var(--text-mid); font-weight:500;">Cobertura proyectada:</span>
+        <span style="font-family:'JetBrains Mono',monospace; font-weight:600; color:var(--emerald); white-space:nowrap;">${Math.round(empresasCubiertas)} de ${D.alcance.empresasTotal} UN <span style="color:var(--rose); font-weight:500; font-size:11px; margin-left:4px;">(falta ${faltan} UN)</span></span>
+      </div>`
+    ].join('');
+  }
+  const docsMesHoy = D.alcance.docsHoyMes;
+  const docsAnoHoy = docsMesHoy * 12;
+  const subMesHoy = docsMesHoy * D.alcance.ratioSubprocesos;
+  const subAnoHoy = subMesHoy * 12;
+  const docsMesAg = docsConAgente;
+  const docsAnoAg = docsMesAg * 12;
+  const subMesAg = docsMesAg * D.alcance.ratioSubprocesos;
+  const subAnoAg = subMesAg * 12;
+  const rowInd = (label, hoy, ag) => {
+    const diff = ag - hoy;
+    const color = diff >= 0 ? 'var(--emerald)' : 'var(--rose)';
+    return `<tr><td>${label}</td><td>${fNum(Math.round(hoy),0)}</td><td>${fNum(Math.round(ag),0)}</td><td style="color:${color}">${fNum(Math.round(diff),0)}</td></tr>`;
+  };
+  const resumenEl = document.getElementById('alcance_resumen');
+  if(resumenEl){
+    resumenEl.innerHTML =
+      `<tr><th>Indicador</th><th>HOY</th><th>Proyección</th><th>Diferencia</th></tr>` +
+      rowInd('Documentos/mes', docsMesHoy, docsMesAg) +
+      rowInd('Documentos/año', docsAnoHoy, docsAnoAg) +
+      rowInd('Subprocesos/mes', subMesHoy, subMesAg) +
+      rowInd('Subprocesos/año', subAnoHoy, subAnoAg);
+  }
+  const pctCrec = ((docsMesAg - docsMesHoy) / docsMesHoy) * 100;
+  const pctEl = document.getElementById('alcance_pct_crecimiento');
+  if(pctEl){
+    pctEl.innerText = `+${Math.round(pctCrec)}%`;
+  }
+  const objEmp = 30;
+  const objDocsMes = objEmp * D.alcance.docsPorEmpresaMes;
+  const objDocsAno = objDocsMes * 12;
+  const objHorasMes = objDocsMes * horasDoc;
+  const objFte = objHorasMes / D.alcance.horasFTE;
+  const objSubMes = objDocsMes * D.alcance.ratioSubprocesos;
+  const objSubAno = objSubMes * 12;
+  const objTableEl = document.getElementById('alcance_objetivo_table');
+  if(objTableEl){
+    objTableEl.innerHTML =
+      `<tr><th>Objetivo</th><th>UN</th><th>Docs/mes</th><th>Docs/año</th><th>FTE necesarios</th><th>Subprocesos/mes</th><th>Subprocesos/año</th></tr>
+       <tr class="hl"><td>Grupo completo</td><td>${objEmp} UN</td><td>${fNum(Math.round(objDocsMes),0)}</td><td>${fNum(Math.round(objDocsAno),0)}</td><td>${fSmart(objFte,1)} FTE</td><td>${fNum(Math.round(objSubMes),0)}</td><td>${fNum(Math.round(objSubAno),0)}</td></tr>`;
+  }
+}
+document.getElementById('mainTabs').addEventListener('click', e=>{
+  const btn = e.target.closest('.seg-item'); if(!btn) return;
+  document.querySelectorAll('#mainTabs .seg-item').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  const tab = btn.dataset.tab;
+  ['macro','gestor','chat','agente','alcance'].forEach(t=>{
+    const viewEl = document.getElementById('view-'+t);
+    if(viewEl) viewEl.style.display = (t===tab) ? '' : 'none';
+  });
+});
+window.onload = function() {
+  renderGD();
+  renderChat();
+  renderAgente();
+  renderAlcance();
+  initCharts();
+  renderMacro();
+};
+</script>
+</body>
+</html>

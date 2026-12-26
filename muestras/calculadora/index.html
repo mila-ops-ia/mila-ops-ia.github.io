@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Calculadora de Business Case</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#14181F;
+    --paper:#E9E4D4;
+    --paper-light:#F3EFE3;
+    --rule:#C6BEA4;
+    --profit:#2F6F4E;
+    --loss:#9C3B2E;
+    --text:#1F242C;
+    --muted:#6B6558;
+    --amber:#B8863A;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    background:var(--ink);
+    font-family:'Inter',sans-serif;
+    color:var(--text);
+    padding:24px 12px;
+    -webkit-font-smoothing:antialiased;
+  }
+  .sheet{
+    max-width:980px;
+    margin:0 auto;
+    background:var(--paper-light);
+    border:1px solid #00000022;
+    box-shadow:0 24px 60px rgba(0,0,0,0.35);
+  }
+  .masthead{
+    background:var(--ink);
+    color:var(--paper-light);
+    padding:28px 32px 22px;
+    position:relative;
+    overflow:hidden;
+  }
+  .masthead::after{
+    content:"";
+    position:absolute;
+    left:0; right:0; bottom:0;
+    height:3px;
+    background:linear-gradient(90deg,var(--profit),var(--amber),var(--loss));
+  }
+  .eyebrow{
+    font-family:'JetBrains Mono',monospace;
+    font-size:11px;
+    letter-spacing:.14em;
+    text-transform:uppercase;
+    color:#B8B1A0;
+    margin:0 0 8px;
+  }
+  .masthead h1{
+    font-family:'Fraunces',serif;
+    font-weight:500;
+    font-size:clamp(26px,4vw,36px);
+    margin:0 0 6px;
+    letter-spacing:-.01em;
+  }
+  .masthead p{
+    margin:0;
+    color:#C9C3B2;
+    font-size:14px;
+    max-width:56ch;
+  }
+  .body-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:0;
+  }
+  @media (max-width:760px){ .body-grid{grid-template-columns:1fr;} }
+
+  .col{ padding:28px 32px; }
+  .col.inputs{ border-right:1px solid var(--rule); }
+  @media (max-width:760px){ .col.inputs{ border-right:none; border-bottom:1px solid var(--rule);} }
+
+  .section-label{
+    font-family:'JetBrains Mono',monospace;
+    font-size:11px;
+    letter-spacing:.1em;
+    text-transform:uppercase;
+    color:var(--muted);
+    border-bottom:1px solid var(--rule);
+    padding-bottom:8px;
+    margin:0 0 18px;
+  }
+
+  .field{ margin-bottom:16px; }
+  .field label{
+    display:block;
+    font-size:12.5px;
+    color:var(--muted);
+    margin-bottom:5px;
+  }
+  .field input[type=text], .field input[type=number], .field select{
+    width:100%;
+    padding:9px 10px;
+    border:1px solid var(--rule);
+    background:var(--paper-light);
+    color:var(--text);
+    font-family:'JetBrains Mono',monospace;
+    font-size:14px;
+    border-radius:2px;
+  }
+  .field input:focus, .field select:focus{
+    outline:2px solid var(--amber);
+    outline-offset:1px;
+  }
+  .row2{ display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+
+  table.years{ width:100%; border-collapse:collapse; margin-top:6px; }
+  table.years th{
+    font-family:'JetBrains Mono',monospace;
+    font-size:10.5px;
+    text-transform:uppercase;
+    letter-spacing:.06em;
+    color:var(--muted);
+    text-align:right;
+    padding:0 4px 6px;
+    border-bottom:1px solid var(--rule);
+  }
+  table.years th:first-child{ text-align:left; }
+  table.years td{
+    padding:5px 4px;
+    border-bottom:1px dotted var(--rule);
+  }
+  table.years td input{
+    width:100%;
+    padding:6px 6px;
+    border:1px solid var(--rule);
+    background:var(--paper-light);
+    font-family:'JetBrains Mono',monospace;
+    font-size:13px;
+    text-align:right;
+    border-radius:2px;
+  }
+  table.years td.yr{
+    font-family:'JetBrains Mono',monospace;
+    font-size:13px;
+    color:var(--muted);
+  }
+  table.years td.del{ text-align:center; width:28px; }
+  .del-btn{
+    border:none; background:none; color:var(--loss);
+    cursor:pointer; font-size:15px; line-height:1;
+  }
+  .yr-actions{ display:flex; gap:10px; margin-top:12px; }
+  .btn{
+    font-family:'JetBrains Mono',monospace;
+    font-size:12px;
+    letter-spacing:.03em;
+    border:1px solid var(--ink);
+    background:transparent;
+    color:var(--ink);
+    padding:8px 14px;
+    cursor:pointer;
+    border-radius:2px;
+  }
+  .btn:hover{ background:var(--ink); color:var(--paper-light); }
+
+  /* Results */
+  .stat-row{
+    display:flex;
+    justify-content:space-between;
+    align-items:baseline;
+    padding:11px 0;
+    border-bottom:1px dotted var(--rule);
+  }
+  .stat-row:last-of-type{ border-bottom:none; }
+  .stat-label{ font-size:13px; color:var(--muted); }
+  .stat-value{
+    font-family:'JetBrains Mono',monospace;
+    font-size:16px;
+    font-weight:600;
+    font-variant-numeric:tabular-nums;
+  }
+  .stat-value.pos{ color:var(--profit); }
+  .stat-value.neg{ color:var(--loss); }
+
+  .verdict{
+    margin-top:20px;
+    padding:14px 16px;
+    border:1px solid var(--rule);
+    background:var(--paper);
+  }
+  .verdict .tag{
+    font-family:'JetBrains Mono',monospace;
+    font-size:11px;
+    text-transform:uppercase;
+    letter-spacing:.08em;
+    display:inline-block;
+    padding:2px 8px;
+    border-radius:2px;
+    margin-bottom:8px;
+  }
+  .verdict .tag.pos{ background:var(--profit); color:#fff; }
+  .verdict .tag.neg{ background:var(--loss); color:#fff; }
+  .verdict p{ margin:0; font-size:13px; color:var(--text); line-height:1.5; }
+
+  /* Timeline - signature element */
+  .timeline-wrap{
+    padding:26px 32px 32px;
+    border-top:1px solid var(--rule);
+  }
+  .timeline-bar{
+    display:flex;
+    height:46px;
+    border:1px solid var(--ink);
+    overflow:hidden;
+  }
+  .timeline-seg{
+    flex:1;
+    position:relative;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-family:'JetBrains Mono',monospace;
+    font-size:11px;
+    color:#fff;
+    border-right:1px solid rgba(0,0,0,.25);
+  }
+  .timeline-seg:last-child{ border-right:none; }
+  .timeline-ticks{
+    display:flex;
+    margin-top:4px;
+  }
+  .timeline-ticks span{
+    flex:1;
+    text-align:center;
+    font-family:'JetBrains Mono',monospace;
+    font-size:10.5px;
+    color:var(--muted);
+  }
+  .timeline-caption{
+    margin-top:14px;
+    font-size:13px;
+    color:var(--text);
+  }
+  .timeline-caption strong{ font-family:'JetBrains Mono',monospace; }
+
+  footer{
+    padding:14px 32px 22px;
+    font-size:11px;
+    color:var(--muted);
+    border-top:1px solid var(--rule);
+    font-family:'JetBrains Mono',monospace;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:12px;
+    flex-wrap:wrap;
+  }
+
+  .download-btn{
+    font-family:'JetBrains Mono',monospace;
+    font-size:12px;
+    letter-spacing:.03em;
+    border:1px solid var(--profit);
+    background:var(--profit);
+    color:#fff;
+    padding:9px 16px;
+    cursor:pointer;
+    border-radius:2px;
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+  }
+  .download-btn:hover{ background:#255c40; }
+
+  @media print{
+    body{ background:#fff; padding:0; }
+    .sheet{ box-shadow:none; border:none; max-width:100%; }
+    button, .yr-actions{ display:none !important; }
+    table.years td.del{ display:none !important; }
+    table.years th:last-child{ display:none !important; }
+    .field input, .field select{
+      border:none;
+      background:none;
+      padding:2px 0;
+      -webkit-print-color-adjust:exact;
+      print-color-adjust:exact;
+    }
+    table.years td input{
+      border:none;
+      background:none;
+      text-align:right;
+    }
+    .masthead, .timeline-seg, .verdict .tag{
+      -webkit-print-color-adjust:exact;
+      print-color-adjust:exact;
+    }
+    .body-grid{ grid-template-columns:1fr 1fr; }
+    .col.inputs{ border-right:1px solid var(--rule); }
+  }
+</style>
+</head>
+<body>
+
+<div class="sheet">
+  <div class="masthead">
+    <p class="eyebrow">Herramienta financiera</p>
+    <h1 id="title-display">Calculadora de Business Case</h1>
+    <p>Cargá la inversión inicial y los flujos de cada año para obtener ROI, VAN, TIR y el punto de equilibrio del proyecto.</p>
+  </div>
+
+  <div class="body-grid">
+    <div class="col inputs">
+      <p class="section-label">01 — Datos del proyecto</p>
+
+      <div class="field">
+        <label for="projectName">Nombre del caso</label>
+        <input type="text" id="projectName" value="Nuevo proyecto" oninput="renderAll()">
+      </div>
+
+      <div class="row2">
+        <div class="field">
+          <label for="currency">Moneda</label>
+          <select id="currency" onchange="renderAll()">
+            
+            <option value="USD ">USD Dólar</option><option value="$ ">$ Peso argentino</option><option value="Gs. ">Gs. Guaraní</option><option value="€ ">€ Euro</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="discountRate">Tasa de descuento anual (%)</label>
+          <input type="number" id="discountRate" value="10" step="0.5" oninput="renderAll()">
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="initialInvestment">Inversión inicial</label>
+        <input type="number" id="initialInvestment" value="50000" step="100" oninput="renderAll()">
+      </div>
+
+      <p class="section-label" style="margin-top:24px;">02 — Flujos por año</p>
+      <table class="years" id="yearsTable">
+        <thead>
+          <tr>
+            <th>Año</th>
+            <th>Ingresos</th>
+            <th>Costos</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody id="yearsBody"></tbody>
+      </table>
+      <div class="yr-actions">
+        <button class="btn" onclick="addYear()">+ Sumar año</button>
+        <button class="btn" onclick="removeYear()">− Quitar año</button>
+      </div>
+    </div>
+
+    <div class="col results">
+      <p class="section-label">03 — Resumen financiero</p>
+
+      <div class="stat-row">
+        <span class="stat-label">Ingresos totales</span>
+        <span class="stat-value" id="out-revenue">—</span>
+      </div>
+      <div class="stat-row">
+        <span class="stat-label">Costos totales (op. + inversión)</span>
+        <span class="stat-value" id="out-costs">—</span>
+      </div>
+      <div class="stat-row">
+        <span class="stat-label">Beneficio neto</span>
+        <span class="stat-value" id="out-netprofit">—</span>
+      </div>
+      <div class="stat-row">
+        <span class="stat-label">ROI</span>
+        <span class="stat-value" id="out-roi">—</span>
+      </div>
+      <div class="stat-row">
+        <span class="stat-label">VAN (NPV)</span>
+        <span class="stat-value" id="out-npv">—</span>
+      </div>
+      <div class="stat-row">
+        <span class="stat-label">TIR (IRR)</span>
+        <span class="stat-value" id="out-irr">—</span>
+      </div>
+      <div class="stat-row">
+        <span class="stat-label">Periodo de recuperación</span>
+        <span class="stat-value" id="out-payback">—</span>
+      </div>
+
+      <div class="verdict" id="verdict">
+        <span class="tag" id="verdict-tag">—</span>
+        <p id="verdict-text">Completá los datos para ver la evaluación del caso.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="timeline-wrap">
+    <p class="section-label">04 — Línea de recuperación (flujo acumulado)</p>
+    <div class="timeline-bar" id="timelineBar"></div>
+    <div class="timeline-ticks" id="timelineTicks"></div>
+    <p class="timeline-caption" id="timelineCaption"></p>
+  </div>
+
+  <footer>
+    <span>Datos de ejemplo. No sustituye asesoría financiera profesional.</span>
+    <button class="download-btn" onclick="window.print()">⬇ Descargar PDF</button>
+  </footer>
+</div>
+
+<script>
+let years = [
+  {revenue: 20000, cost: 8000},
+  {revenue: 28000, cost: 9000},
+  {revenue: 35000, cost: 10000},
+  {revenue: 40000, cost: 11000},
+  {revenue: 42000, cost: 11500}
+];
+
+function addYear(){
+  years.push({revenue:0, cost:0});
+  renderYearsTable();
+  renderAll();
+}
+function removeYear(){
+  if(years.length > 1){
+    years.pop();
+    renderYearsTable();
+    renderAll();
+  }
+}
+
+function renderYearsTable(){
+  const body = document.getElementById('yearsBody');
+  body.innerHTML = '';
+  years.forEach((y, i) => {
+    const tr = document.createElement('tr');
+    tr.innerHTML = `
+      <td class="yr">Año ${i+1}</td>
+      <td><input type="number" value="${y.revenue}" oninput="updateYear(${i},'revenue',this.value)"></td>
+      <td><input type="number" value="${y.cost}" oninput="updateYear(${i},'cost',this.value)"></td>
+      <td class="del"><button class="del-btn" onclick="deleteYear(${i})" title="Eliminar año">✕</button></td>
+    `;
+    body.appendChild(tr);
+  });
+}
+
+function updateYear(i, field, val){
+  years[i][field] = parseFloat(val) || 0;
+  renderAll();
+}
+function deleteYear(i){
+  if(years.length > 1){
+    years.splice(i,1);
+    renderYearsTable();
+    renderAll();
+  }
+}
+
+function fmt(num, currency){
+  const sign = num < 0 ? '-' : '';
+  const abs = Math.abs(num);
+  return sign + currency + abs.toLocaleString('es-AR', {maximumFractionDigits:0});
+}
+
+function npv(rate, cashflows){
+  return cashflows.reduce((acc, cf, t) => acc + cf / Math.pow(1 + rate, t), 0);
+}
+
+function irr(cashflows){
+  let low = -0.9999, high = 10;
+  const fLow = npv(low, cashflows);
+  const fHigh = npv(high, cashflows);
+  if (fLow * fHigh > 0) return null; // no cambia de signo, sin solución en el rango
+  let mid;
+  for (let i = 0; i < 100; i++){
+    mid = (low + high) / 2;
+    const fMid = npv(mid, cashflows);
+    if (Math.abs(fMid) < 1e-6) break;
+    if ((npv(low, cashflows) < 0) === (fMid < 0)) {
+      low = mid;
+    } else {
+      high = mid;
+    }
+  }
+  return mid;
+}
+
+function renderAll(){
+  const currency = document.getElementById('currency').value;
+  const discountRate = (parseFloat(document.getElementById('discountRate').value) || 0) / 100;
+  const initialInvestment = parseFloat(document.getElementById('initialInvestment').value) || 0;
+  document.getElementById('title-display').textContent =
+    document.getElementById('projectName').value || 'Calculadora de Business Case';
+
+  const netByYear = years.map(y => y.revenue - y.cost);
+  const totalRevenue = years.reduce((a,y)=>a+y.revenue,0);
+  const totalOpCosts = years.reduce((a,y)=>a+y.cost,0);
+  const totalCosts = totalOpCosts + initialInvestment;
+  const netProfit = totalRevenue - totalCosts;
+  const roi = initialInvestment > 0 ? (netProfit / initialInvestment) * 100 : 0;
+
+  const cashflows = [-initialInvestment, ...netByYear];
+  const npvValue = npv(discountRate, cashflows);
+  const irrValue = irr(cashflows);
+
+  // Payback: cumulative cashflow crossing zero, interpolated
+  let cumulative = -initialInvestment;
+  let payback = null;
+  for (let i = 0; i < netByYear.length; i++){
+    const prevCum = cumulative;
+    cumulative += netByYear[i];
+    if (prevCum < 0 && cumulative >= 0){
+      const fraction = netByYear[i] !== 0 ? (-prevCum) / netByYear[i] : 0;
+      payback = i + fraction; // años desde el inicio (año 0 = inversión)
+      break;
+    }
+  }
+
+  document.getElementById('out-revenue').textContent = fmt(totalRevenue, currency);
+  document.getElementById('out-costs').textContent = fmt(totalCosts, currency);
+
+  const netEl = document.getElementById('out-netprofit');
+  netEl.textContent = fmt(netProfit, currency);
+  netEl.className = 'stat-value ' + (netProfit >= 0 ? 'pos' : 'neg');
+
+  const roiEl = document.getElementById('out-roi');
+  roiEl.textContent = roi.toFixed(1).replace('.',',') + ' %';
+  roiEl.className = 'stat-value ' + (roi >= 0 ? 'pos' : 'neg');
+
+  const npvEl = document.getElementById('out-npv');
+  npvEl.textContent = fmt(npvValue, currency);
+  npvEl.className = 'stat-value ' + (npvValue >= 0 ? 'pos' : 'neg');
+
+  const irrEl = document.getElementById('out-irr');
+  irrEl.textContent = irrValue !== null ? (irrValue*100).toFixed(1).replace('.',',') + ' %' : 'N/D';
+  irrEl.className = 'stat-value ' + (irrValue !== null && irrValue >= discountRate ? 'pos' : 'neg');
+
+  document.getElementById('out-payback').textContent = payback !== null ? payback.toFixed(1).replace('.',',') + ' años' : 'No se recupera';
+
+  // Verdict
+  const tag = document.getElementById('verdict-tag');
+  const text = document.getElementById('verdict-text');
+  const viable = npvValue >= 0 && (irrValue === null || irrValue >= discountRate);
+  tag.textContent = viable ? 'Caso viable' : 'Caso no viable';
+  tag.className = 'tag ' + (viable ? 'pos' : 'neg');
+  if (viable){
+    text.textContent = `El VAN es positivo (${fmt(npvValue, currency)}) y la TIR ${irrValue !== null ? 'supera' : 'no altera'} la tasa de descuento exigida (${(discountRate*100).toFixed(1).replace('.',',')} %), lo que indica que el proyecto crea valor.`;
+  } else {
+    text.textContent = `El VAN es negativo o la TIR no alcanza la tasa de descuento exigida (${(discountRate*100).toFixed(1).replace('.',',')} %). El proyecto, tal como está planteado, no genera valor suficiente.`;
+  }
+
+  renderTimeline(netByYear, initialInvestment, currency, payback);
+}
+
+function renderTimeline(netByYear, initialInvestment, currency, payback){
+  const bar = document.getElementById('timelineBar');
+  const ticks = document.getElementById('timelineTicks');
+  bar.innerHTML = '';
+  ticks.innerHTML = '';
+
+  let cumulative = -initialInvestment;
+  const points = [cumulative, ...netByYear.map(v => (cumulative += v))];
+  // points[0] = tras inversión, points[i] = tras año i
+
+  points.forEach((val, i) => {
+    const seg = document.createElement('div');
+    seg.className = 'timeline-seg';
+    seg.style.background = val < 0 ? 'var(--loss)' : 'var(--profit)';
+    seg.textContent = fmt(val, currency);
+    bar.appendChild(seg);
+
+    const tick = document.createElement('span');
+    tick.textContent = i === 0 ? 'Inv.' : `Año ${i}`;
+    ticks.appendChild(tick);
+  });
+
+  const caption = document.getElementById('timelineCaption');
+  caption.innerHTML = payback !== null
+    ? `El flujo acumulado cruza a positivo en <strong>${payback.toFixed(1).replace('.',',')} años</strong>: ese es el punto de equilibrio del caso.`
+    : `Con los flujos actuales, el proyecto <strong>no recupera</strong> la inversión dentro del horizonte definido.`;
+}
+
+renderYearsTable();
+renderAll();
+</script>
+
+</body>
+</html>
